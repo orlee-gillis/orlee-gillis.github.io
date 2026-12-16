@@ -2,7 +2,7 @@
 
 Source for the portfolio homepage at <https://orlee-gillis.github.io/>.
 
-The page introduces me as a Senior Technical Writer and points to **Ridgeline**, a fictional security product I documented end to end to show how I build, review and ship documentation.
+The page introduces me as someone focused on AI-driven workflow automation for cybersecurity teams, across AI operations, enablement, solution architecture and project management, and points to **Ridgeline**, a fictional security product I documented end to end to show how I build, review and ship documentation.
 
 ## What's in this repo
 
