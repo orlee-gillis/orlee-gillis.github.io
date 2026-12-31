@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Orlee Gillis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #292A2E;
+            background: #FFFFFF;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #DDDEE1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #0054CC;
+        }
+
+        .nav-brand a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #292A2E;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0054CC;
+        }
+
+        .header {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #505258;
+            font-size: 1.05rem;
+        }
+
+        .portfolio {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .case-study-card {
+            border: 1px solid #DDDEE1;
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-study-card:hover {
+            border-color: #0054CC;
+            box-shadow: 0 4px 16px rgba(0, 84, 204, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .case-study-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: #F0F1F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .case-study-thumbnail svg,
+        .case-study-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-study-thumbnail iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .case-study-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-study-label {
+            display: inline-block;
+            background: #0054CC;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+
+        .case-study-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #292A2E;
+        }
+
+        .case-study-description {
+            font-size: 0.95rem;
+            color: #505258;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .case-study-link {
+            color: #0054CC;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .case-study-link::after {
+            content: '→';
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #DDDEE1;
+            color: #505258;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand"><a href="/">Orlee Gillis</a></div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="https://www.linkedin.com/in/orlee-gillis/" target="_blank">LinkedIn</a></li>
+        </ul>
+    </nav>
+
+    <section class="header">
+        <h1>Case Studies</h1>
+        <p>Featured work across AI automation, product strategy, and technical documentation.</p>
+    </section>
+
+    <section class="portfolio">
+        <div class="grid">
+            <!-- Churn Risk Detection -->
+            <a href="case-studies/churn-risk/" class="case-study-card">
+                <div class="case-study-thumbnail">
+                    <iframe src="case-studies/churn-risk/illustration-thumbnail.html"></iframe>
+                </div>
+                <div class="case-study-info">
+                    <div class="case-study-label">Case Study</div>
+                    <div class="case-study-title">Churn Risk Detection</div>
+                    <div class="case-study-description">AI-powered workflow identifying at-risk customers from engagement signals.</div>
+                    <div class="case-study-link">View</div>
+                </div>
+            </a>
+
+            <!-- Quarterly Roadmap -->
+            <a href="case-studies/quarterly-roadmap/" class="case-study-card">
+                <div class="case-study-thumbnail">
+                    <iframe src="case-studies/quarterly-roadmap/illustration.html"></iframe>
+                </div>
+                <div class="case-study-info">
+                    <div class="case-study-label">Case Study</div>
+                    <div class="case-study-title">Quarterly Roadmap</div>
+                    <div class="case-study-description">Automated workflow aggregating feature requests and prioritizing by signal.</div>
+                    <div class="case-study-link">View</div>
+                </div>
+            </a>
+
+            <!-- AI Governance Framework -->
+            <a href="case-studies/ai-governance/" class="case-study-card">
+                <div class="case-study-thumbnail">
+                    <img src="case-studies/ai-governance/thumbnail.svg" alt="AI Governance Framework thumbnail" />
+                </div>
+                <div class="case-study-info">
+                    <div class="case-study-label">Case Study</div>
+                    <div class="case-study-title">AI Governance Framework</div>
+                    <div class="case-study-description">Comprehensive governance model for AI systems covering policy and compliance.</div>
+                    <div class="case-study-link">View</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Orlee Gillis. All work uses fictional data.</p>
+    </footer>
+</body>
+</html>
