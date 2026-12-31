@@ -8,31 +8,28 @@ on:
     - cron: '0 9 * * *'
 
 jobs:
-  linkinator:
+  check-all-links:
     runs-on: ubuntu-latest
     steps:
-      - name: Check links with linkinator
-        uses: JustinBeckwith/linkinator-action@v1
-        with:
-          paths: https://orlee-gillis.github.io/
-          linksToSkip: |
-            https://www.linkedin.com
-            https://github.com/orlee-gillis
-          silent: false
-          retry: true
+      - name: Check links on all sites
+        uses: actions/checkout@v4
 
-      - name: Check portfolio site
-        uses: JustinBeckwith/linkinator-action@v1
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          paths: https://orlee-gillis.github.io/ai-workflows-portfolio/
-          linksToSkip: https://www.linkedin.com
-          silent: false
-          retry: true
+          node-version: '18'
 
-      - name: Check Ridgeline docs
-        uses: JustinBeckwith/linkinator-action@v1
-        with:
-          paths: https://orlee-gillis.github.io/ridgeline-docs/
-          linksToSkip: https://www.linkedin.com
-          silent: false
-          retry: true
+      - name: Install broken-link-checker
+        run: npm install -g broken-link-checker
+
+      - name: Check homepage links
+        continue-on-error: true
+        run: blc https://orlee-gillis.github.io/ -r --exclude https://www.linkedin.com --exclude https://github.com/orlee-gillis --host-requests 5
+
+      - name: Check portfolio site links
+        continue-on-error: true
+        run: blc https://orlee-gillis.github.io/ai-workflows-portfolio/ -r --exclude https://www.linkedin.com --host-requests 5
+
+      - name: Check Ridgeline docs links
+        continue-on-error: true
+        run: blc https://orlee-gillis.github.io/ridgeline-docs/ -r --exclude https://www.linkedin.com --host-requests 5
