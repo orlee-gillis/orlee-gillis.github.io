@@ -1,75 +1,64 @@
 # Orlee Gillis Portfolio — Monorepo
 
-This is a consolidated monorepo containing three portfolio sites, each with independent build and deployment processes.
+Portfolio site with consolidated case studies and technical documentation.
 
 ## Structure
 
 ```
 orlee-gillis-portfolio/
-├── homepage/              # Personal homepage (static)
-├── portfolio/             # AI workflows portfolio (static)
-├── ridgeline/             # Ridgeline technical docs (Docusaurus)
-├── .github/workflows/     # Shared CI/CD pipelines
-└── .markdown-link-check.json
+├── index.html              # Main portfolio homepage
+├── case-studies/           # Published case studies
+├── drafts/                 # Draft and archive pages
+├── about/                  # About page
+├── images/                 # Portfolio images
+├── ridgeline/              # Technical documentation (Docusaurus)
+├── .github/workflows/      # CI/CD pipelines
+└── CLAUDE.md, DESIGN.md    # Project guidelines
 ```
 
 ## Deployment Logic
 
-### Homepage (`homepage/`)
-- **Type:** Static HTML
-- **Files:** `index.html`, `styles/`, `images/`
-- **Deployment:** Served from repository root on GitHub Pages
-- **URL:** https://orlee-gillis.github.io/
-- **Deploy:** Automatic on push to main (GitHub Pages serves index.html from root)
+### Portfolio (Root)
+- **What it is:** Static HTML portfolio site
+- **Deployment:** Served from repository root
+- **URL:** `https://orlee-gillis.github.io/`
+- **File:** `index.html` with case studies and archive pages
+- **Deploy:** Automatic on push to master (GitHub Pages serves root)
 
-### Portfolio (`portfolio/`)
-- **Type:** Static HTML
-- **Files:** `index.html`, `case-studies/`, `images/`, etc.
-- **Deployment:** Served from `/ai-workflows-portfolio/` subdirectory
-- **URL:** https://orlee-gillis.github.io/ai-workflows-portfolio/
-- **Deploy:** Requires setup in GitHub Pages settings to serve from `portfolio/` subdirectory
-
-### Ridgeline Docs (`ridgeline/`)
-- **Type:** Docusaurus (Node.js build)
-- **Build:** `npm install && npm run build` (outputs to `build/`)
+### Ridgeline Docs
+- **What it is:** Docusaurus technical documentation
+- **Build:** `npm install && npm run build` → creates `build/` folder
 - **Deployment:** Served from `/ridgeline-docs/` subdirectory
-- **URL:** https://orlee-gillis.github.io/ridgeline-docs/
-- **Deploy:** Requires build step + GitHub Pages configured to serve from `ridgeline/build/`
+- **URL:** `https://orlee-gillis.github.io/ridgeline-docs/`
+- **Config:** Docusaurus baseUrl: '/ridgeline-docs/'
+- **Deploy:** CI builds on push; GitHub Pages serves `ridgeline/build/`
 
 ## CI/CD Pipeline
 
 ### Workflow: `.github/workflows/check-links.yml`
 
-Runs on: Every push to `main` + daily at 9 AM UTC
+Runs on: Every push to master + daily at 9 AM UTC
 
 **Jobs:**
-1. **build-ridgeline** — Builds Docusaurus to catch build errors early
-2. **check-markdown-links** — Validates all markdown links and images across all subdirectories
+1. **build-ridgeline** — Builds Docusaurus to catch build errors
+2. **check-markdown-links** — Validates all markdown links and images
 3. **check-deployed-links** — Tests live deployed sites for broken links
 
-## GitHub Pages Setup for Monorepo
+## GitHub Pages Setup
 
-Currently GitHub Pages serves from the repository root or a single folder. To serve multiple subdirectories as separate sites, we need a deployment strategy:
+**Current:** 
+- Root serves portfolio site automatically
+- Ridgeline needs deploy script to serve from `/ridgeline-docs/`
 
-**Option A: Per-subdirectory gh-pages branches (Recommended)**
-- Build ridgeline → push output to `gh-pages-ridgeline` branch
-- Push portfolio → push to `gh-pages-portfolio` branch
-- Push homepage → push to `gh-pages-homepage` branch
-- Configure each in GitHub Pages settings to point to its branch
-
-**Option B: GitHub Actions deploy script**
-- Build all sites
-- Push each to its own orphan branch
-- Deploy from those branches
-
-**Option C: Custom domain routing**
-- Use separate repos for each site (current state)
-- Or use a custom server/CDN to route subdomains
+**Solution: GitHub Actions deploy script**
+- Build ridgeline-docs
+- Use `peaceiris/actions-gh-pages` to publish to `gh-pages-ridgeline` branch
+- Configure GitHub Pages: Settings → Pages → Deploy from `gh-pages-ridgeline` branch on custom domain or subdirectory
 
 ## Local Development
 
-### Homepage & Portfolio
-No build step needed — open `homepage/index.html` or `portfolio/index.html` in a browser.
+### Portfolio
+No build needed — open `index.html` in a browser.
 
 ### Ridgeline Docs
 ```bash
@@ -83,7 +72,7 @@ npm start  # Runs dev server on localhost:3000
 ### Local Check
 ```bash
 npm install -g markdown-link-check
-find . -name "*.md" -type f ! -path "./node_modules/*" | while read file; do
+find . -name "*.md" -type f ! -path "./node_modules/*" ! -path "./ridgeline/node_modules/*" | while read file; do
   markdown-link-check "$file" -c .markdown-link-check.json
 done
 ```
@@ -92,20 +81,19 @@ done
 ```bash
 npm install -g broken-link-checker
 blc https://orlee-gillis.github.io/ -r
-blc https://orlee-gillis.github.io/ai-workflows-portfolio/ -r
 blc https://orlee-gillis.github.io/ridgeline-docs/ -r
 ```
 
 ## Rules
 
-- **Main branch only:** All changes go to `main` via pull request
-- **Independent builds:** Each site builds independently (or not, for static sites)
+- **Main branch only:** All changes go to master via pull request
+- **Independent builds:** Ridgeline builds independently; portfolio is static
 - **Link checking:** Runs automatically on every push
-- **No secrets in source:** All credentials in GitHub Secrets, never committed
+- **No secrets:** All credentials in GitHub Secrets, never committed
 
 ## See Also
 
-- `homepage/README.md` — Homepage style and rules
-- `portfolio/CLAUDE.md` — Portfolio guidelines
-- `ridgeline/CLAUDE.md` — Ridgeline docs conventions
+- `CLAUDE.md` — Portfolio guidelines and rules
+- `DESIGN.md` — Design system and style guide
+- `ridgeline/CLAUDE.md` — Technical documentation conventions
 - `.github/workflows/check-links.yml` — Full CI/CD pipeline
