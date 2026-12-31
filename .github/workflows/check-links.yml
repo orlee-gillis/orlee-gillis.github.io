@@ -8,10 +8,32 @@ on:
     - cron: '0 9 * * *'
 
 jobs:
-  check-all-links:
+  check-markdown-links:
     runs-on: ubuntu-latest
     steps:
-      - name: Check links on all sites
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install markdown-link-check
+        run: npm install -g markdown-link-check
+
+      - name: Check markdown links in repo
+        continue-on-error: true
+        run: |
+          find . -name "*.md" -type f ! -path "./node_modules/*" | while read file; do
+            echo "Checking links in $file"
+            markdown-link-check "$file" -c .markdown-link-check.json || true
+          done
+
+  check-deployed-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
