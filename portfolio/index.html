@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI workflows portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:#1A1D23;background:#FFFFFF;line-height:1.7}
+a{color:#0054CC;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+
+/* Navigation */
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #DDDEE1;font-weight:600}
+.top-brand{font-size:16px}
+.top-nav{display:flex;gap:32px;font-size:14px}
+.top-nav a{color:#6B7280}
+.top-nav a:hover{color:#1A1D23}
+
+/* Hero */
+.hero{padding:64px 48px;max-width:900px;margin:0 auto}
+h1{font-size:48px;font-weight:700;line-height:1.1;margin-bottom:16px;letter-spacing:-0.01em}
+.lead{font-size:18px;color:#6B7280;line-height:1.6;margin-bottom:48px}
+
+/* Cases grid */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;padding:0 48px 64px;max-width:1200px;margin:0 auto}
+
+/* Card */
+.card{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid #DDDEE1;border-radius:12px;text-decoration:none;color:#1A1D23;background:#FFFFFF;transition:border-color 0.2s}
+.card:hover{border-color:#0054CC}
+.card-img{width:100%;aspect-ratio:16/9;border-radius:8px;background:#F3F4F6;border:1px solid #DDDEE1;overflow:hidden}
+.card-img{position:relative}
+.card-img iframe{position:absolute;top:0;left:0;width:600px;height:338px;transform-origin:0 0;display:block;pointer-events:none}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:16px}
+
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.06em;padding:4px 8px;border-radius:4px;color:#FFFFFF}
+.chip-draft{background:#E8923D;color:#1A1D23}
+.chip-live{background:#0054CC}
+
+.card-text{display:flex;flex-direction:column;gap:12px}
+.card-title{font-size:20px;font-weight:600;line-height:1.3}
+.card-sub{font-size:14px;color:#6B7280;line-height:1.5}
+.card-cta{font-size:14px;font-weight:600;color:#0054CC}
+
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skill{font-size:12px;font-weight:600;padding:4px 8px;border-radius:999px;border:1px solid #DDDEE1;color:#6B7280;background:#F3F4F6}
+
+@media (max-width:768px){
+  .top{padding:16px 24px;flex-direction:column;gap:12px;align-items:flex-start}
+  .top-nav{gap:16px}
+  .hero{padding:32px 24px}
+  h1{font-size:36px}
+  .cases{padding:0 24px 48px;grid-template-columns:1fr;gap:24px}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-brand">Orlee Gillis · AI workflows portfolio</div>
+  <div class="top-nav">
+    <a href="/">Home</a>
+    <a href="/">Back to portfolio</a>
+  </div>
+</div>
+<div class="hero">
+  <h1>Four workflows. Human decisions at every step.</h1>
+  <p class="lead">These case studies show fully built, AI-automated workflows for customer success, product operations, security, and technical documentation—each designed so a person approves every change before it happens. Pick a workflow by role or learn from one that solves a different problem. All data is fictional.<sup style="font-size:0.7em;">1</sup></p>
+  <p class="footnote" style="font-size:13px;color:#505258;margin:8px 0 0;"><sup>1</sup> The churn-risk, quarterly-roadmap, and AI-assisted documentation workflows are fully built. The AI governance workflow is in prototype phase.</p>
+</div>
+
+<div class="cases">
+  <!-- Case Study 1: Churn Risk -->
+  <a class="card" href="case-studies/churn-risk/">
+    <div class="card-img"><iframe src="case-studies/churn-risk/illustration-thumbnail.html" title="Churn-risk sources animation" style="border:0;border-radius:8px;overflow:hidden"></iframe></div>
+    <div class="card-text">
+      <span class="chip chip-live">AI WORKFLOW CASE STUDY</span>
+      <span class="card-title">Churn-risk early warning</span>
+      <p style="font-size:12px;color:#6B7280;margin:0 0 8px;"><strong>For:</strong> Customer Success leaders</p>
+      <span class="card-sub">An n8n workflow that gathers warning signs from six tools, scores the risk, and has Claude draft a brief for the CSM to approve before sending it. Shows end-to-end: problem diagnosis, build, measurement, ROI.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Claude API</span><span class="skill">Human approval</span><span class="skill">HTTP integration</span></div>
+    </div>
+    <span class="card-cta">Read the case study →</span>
+  </a>
+
+  <!-- Case Study 2: Quarterly Roadmap -->
+  <a class="card" href="case-studies/quarterly-roadmap/">
+    <div class="card-img" style="background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#1868DB;font-weight:600;">7-step workflow</div>
+    <div class="card-text">
+      <span class="chip chip-live">AI WORKFLOW CASE STUDY</span>
+      <span class="card-title">Quarterly roadmap prioritization</span>
+      <p style="font-size:12px;color:#6B7280;margin:0 0 8px;"><strong>For:</strong> Product & CTO</p>
+      <span class="card-sub">An n8n workflow that gathers feature requests from Salesforce, Zendesk, and Amplitude, groups them by value, and uses Claude to draft rationales. Includes 7-step interactive walkthrough and AI evaluation results.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Claude API</span><span class="skill">Scoring</span><span class="skill">Approvals</span></div>
+    </div>
+    <span class="card-cta">Read the case study →</span>
+  </a>
+
+  <!-- Case Study 3: AI Governance -->
+  <a class="card" href="case-studies/ai-governance/">
+    <div class="card-img"><img src="case-studies/ai-governance/thumbnail.svg" alt="Preview of the AI use governance workflow design: five steps from intake to audit and notification. Shows the plan, not the final result." style="padding:0;"></div>
+    <div class="card-text">
+      <span class="chip chip-draft">AI WORKFLOW PROTOTYPE</span>
+      <span class="card-title">AI use governance review</span>
+      <p style="font-size:12px;color:#6B7280;margin:0 0 8px;"><strong>For:</strong> Security & Compliance leads</p>
+      <span class="card-sub">An n8n workflow that audits proposed AI use in systems, checks against governance rules and legal requirements, and routes findings to the right team for decision. Risk-based approval routing.</span>
+      <div class="skills"><span class="skill">n8n</span><span class="skill">Governance matrix</span><span class="skill">Risk routing</span><span class="skill">Compliance</span></div>
+    </div>
+    <span class="card-cta">View the design →</span>
+  </a>
+</div>
+<footer style="padding:48px;border-top:1px solid #DDDEE1;color:#6B7280;font-size:14px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-bottom:32px;">
+      <div>
+        <h3 style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#1A1D23;margin:0 0 12px;">Case Studies</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
+          <li><a href="case-studies/churn-risk/" style="color:#6B7280;">Churn-risk early warning</a></li>
+          <li><a href="case-studies/quarterly-roadmap/" style="color:#6B7280;">Quarterly roadmap</a></li>
+          <li><a href="case-studies/ai-governance/" style="color:#6B7280;">AI governance tool</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#1A1D23;margin:0 0 12px;">About</h3>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
+          <li><a href="mailto:orleeyahalom@gmail.com" style="color:#6B7280;">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/orleegillis/" style="color:#6B7280;">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid #DDDEE1;padding-top:16px;text-align:center;">
+      <p style="margin:0;font-size:13px;">© 2026 Orlee Gillis — AI Operations & Transformation</p>
+    </div>
+  </div>
+</footer>
+<script>
+// Scale each card thumbnail iframe (designed at 600px wide) to fit its 16:9 box.
+(function () {
+  function fit() {
+    document.querySelectorAll('.card-img').forEach(function (box) {
+      var f = box.querySelector('iframe');
+      if (f) f.style.transform = 'scale(' + (box.clientWidth / 600) + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
