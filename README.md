@@ -1,29 +1,111 @@
-# Orlee Gillis | Portfolio
+# Orlee Gillis Portfolio — Monorepo
 
-Source for the portfolio homepage at <https://orlee-gillis.github.io/>.
+This is a consolidated monorepo containing three portfolio sites, each with independent build and deployment processes.
 
-The page introduces me as someone focused on AI-driven workflow automation for cybersecurity teams, across AI operations, enablement, solution architecture and project management, and points to **Ridgeline**, a fictional security product I use as a working example of an AI-automated documentation project: AI-assisted drafting and audits, automated checks, and human approval at each step.
+## Structure
 
-## What's in this repo
-
-- `index.html` is the whole homepage: one static file with its CSS inline and no build step. The only external request is Google Fonts (Bricolage Grotesque, IBM Plex Sans and IBM Plex Mono).
-- `images/` and `styles/` are left over from the previous placeholder page. The current homepage does not use them.
-
-## Related projects
-
-- Ridgeline documentation site: <https://orlee-gillis.github.io/ridgeline-docs/>
-- Ridgeline source (Markdown, pull requests, deploy workflow): <https://github.com/orlee-gillis/ridgeline-docs>
-
-## Preview locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python3 -m http.server 8000
+```
+orlee-gillis-portfolio/
+├── homepage/              # Personal homepage (static)
+├── portfolio/             # AI workflows portfolio (static)
+├── ridgeline/             # Ridgeline technical docs (Docusaurus)
+├── .github/workflows/     # Shared CI/CD pipelines
+└── .markdown-link-check.json
 ```
 
-Then visit <http://localhost:8000/>.
+## Deployment Logic
 
-## Publishing
+### Homepage (`homepage/`)
+- **Type:** Static HTML
+- **Files:** `index.html`, `styles/`, `images/`
+- **Deployment:** Served from repository root on GitHub Pages
+- **URL:** https://orlee-gillis.github.io/
+- **Deploy:** Automatic on push to main (GitHub Pages serves index.html from root)
 
-This is a GitHub Pages user site. Open a pull request against `master`; once it is merged, the page is published at <https://orlee-gillis.github.io/>.
+### Portfolio (`portfolio/`)
+- **Type:** Static HTML
+- **Files:** `index.html`, `case-studies/`, `images/`, etc.
+- **Deployment:** Served from `/ai-workflows-portfolio/` subdirectory
+- **URL:** https://orlee-gillis.github.io/ai-workflows-portfolio/
+- **Deploy:** Requires setup in GitHub Pages settings to serve from `portfolio/` subdirectory
+
+### Ridgeline Docs (`ridgeline/`)
+- **Type:** Docusaurus (Node.js build)
+- **Build:** `npm install && npm run build` (outputs to `build/`)
+- **Deployment:** Served from `/ridgeline-docs/` subdirectory
+- **URL:** https://orlee-gillis.github.io/ridgeline-docs/
+- **Deploy:** Requires build step + GitHub Pages configured to serve from `ridgeline/build/`
+
+## CI/CD Pipeline
+
+### Workflow: `.github/workflows/check-links.yml`
+
+Runs on: Every push to `main` + daily at 9 AM UTC
+
+**Jobs:**
+1. **build-ridgeline** — Builds Docusaurus to catch build errors early
+2. **check-markdown-links** — Validates all markdown links and images across all subdirectories
+3. **check-deployed-links** — Tests live deployed sites for broken links
+
+## GitHub Pages Setup for Monorepo
+
+Currently GitHub Pages serves from the repository root or a single folder. To serve multiple subdirectories as separate sites, we need a deployment strategy:
+
+**Option A: Per-subdirectory gh-pages branches (Recommended)**
+- Build ridgeline → push output to `gh-pages-ridgeline` branch
+- Push portfolio → push to `gh-pages-portfolio` branch
+- Push homepage → push to `gh-pages-homepage` branch
+- Configure each in GitHub Pages settings to point to its branch
+
+**Option B: GitHub Actions deploy script**
+- Build all sites
+- Push each to its own orphan branch
+- Deploy from those branches
+
+**Option C: Custom domain routing**
+- Use separate repos for each site (current state)
+- Or use a custom server/CDN to route subdomains
+
+## Local Development
+
+### Homepage & Portfolio
+No build step needed — open `homepage/index.html` or `portfolio/index.html` in a browser.
+
+### Ridgeline Docs
+```bash
+cd ridgeline
+npm install
+npm start  # Runs dev server on localhost:3000
+```
+
+## Link Checking
+
+### Local Check
+```bash
+npm install -g markdown-link-check
+find . -name "*.md" -type f ! -path "./node_modules/*" | while read file; do
+  markdown-link-check "$file" -c .markdown-link-check.json
+done
+```
+
+### Live Site Check
+```bash
+npm install -g broken-link-checker
+blc https://orlee-gillis.github.io/ -r
+blc https://orlee-gillis.github.io/ai-workflows-portfolio/ -r
+blc https://orlee-gillis.github.io/ridgeline-docs/ -r
+```
+
+## Rules
+
+- **Main branch only:** All changes go to `main` via pull request
+- **Independent builds:** Each site builds independently (or not, for static sites)
+- **Link checking:** Runs automatically on every push
+- **No secrets in source:** All credentials in GitHub Secrets, never committed
+
+## See Also
+
+- `homepage/README.md` — Homepage style and rules
+- `portfolio/CLAUDE.md` — Portfolio guidelines
+- `ridgeline/CLAUDE.md` — Ridgeline docs conventions
+- `.github/workflows/check-links.yml` — Full CI/CD pipeline

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-pipeline-and-ai-terms" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Pipeline and AI terms | Ridgeline Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://orlee-gillis.github.io/ridgeline-docs/pipeline-and-ai-terms/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Pipeline and AI terms | Ridgeline Documentation"><meta data-rh="true" name="description" content="The terms used across this repository, each with a definition and how it manifests technically - files, mechanisms, and where to look."><meta data-rh="true" property="og:description" content="The terms used across this repository, each with a definition and how it manifests technically - files, mechanisms, and where to look."><link data-rh="true" rel="icon" href="/ridgeline-docs/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://orlee-gillis.github.io/ridgeline-docs/pipeline-and-ai-terms/"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/pipeline-and-ai-terms/" hreflang="en"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/pipeline-and-ai-terms/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pipeline and AI terms","item":"https://orlee-gillis.github.io/ridgeline-docs/pipeline-and-ai-terms"}]}</script><link rel="stylesheet" href="/ridgeline-docs/assets/css/styles.7c5ff56e.css">
+<script src="/ridgeline-docs/assets/js/runtime~main.10194e3e.js" defer="defer"></script>
+<script src="/ridgeline-docs/assets/js/main.c9c69b58.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/ridgeline-docs/"><b class="navbar__title text--truncate">Ridgeline Docs</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/ridgeline-docs/">Documentation</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/ridgeline-docs/"><span class="linkLabel_WmDU">AI-Assisted Documentation Portfolio</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/ridgeline-docs/unused-access-report/"><span class="categoryLinkLabel_W154">Unused Access</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/ridgeline-docs/what-changed/"><span class="categoryLinkLabel_W154">About this project</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/ridgeline-docs/what-changed/"><span class="linkLabel_WmDU">What changed</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/ridgeline-docs/marketing-work-sample/"><span class="categoryLinkLabel_W154">Marketing work sample</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/ridgeline-docs/pipeline-and-ai-terms/"><span class="linkLabel_WmDU">Pipeline and AI terms</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/ridgeline-docs/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">About this project</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Pipeline and AI terms</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Pipeline and AI terms</h1></header><p>This site is written and published through a docs-as-code pipeline with AI assistance at the drafting
+stage. Both halves bring vocabulary that is easy to use loosely, so this page fixes what each term
+means here.</p>
+<p>Every entry has two parts: what the term means, and how it shows up in practice - the file that holds
+it, the mechanism that enforces it, or where to look to see it working. The second part is the more
+useful half. &quot;Skill&quot; is a familiar word; a directory containing a <code>SKILL.md</code> with capped frontmatter
+is a thing you can inspect.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-models-read-input">How models read input<a href="#how-models-read-input" class="hash-link" aria-label="Direct link to How models read input" title="Direct link to How models read input" translate="no">​</a></h2>
+<p><strong>Context window.</strong> Everything the model can see at once - system prompt, skills, files, the
+conversation, and the current message. Measured in tokens.</p>
+<p><em>Technically:</em> a fixed integer limit per model. Every request sends the whole window again; the model
+holds no state between turns. Exceeding it truncates or errors.</p>
+<p><strong>Token.</strong> The unit a model reads in. Roughly three quarters of a word in English.</p>
+<p><em>Technically:</em> text is split by a tokenizer before the model sees it. Billing, rate limits, and
+context limits are all counted in tokens, not words.</p>
+<p><strong>Context rot.</strong> Accuracy falling as the context window fills.</p>
+<p><em>Technically:</em> measured by retrieval benchmarks - hide a fact in a long input and ask for it back.
+Scores drop as input length rises, across models. It is the reason this project curates context
+rather than loading everything available.</p>
+<p><strong>Attention budget.</strong> Informal name for the same limit.</p>
+<p><em>Technically:</em> not a setting or a number that can be read. It describes the effect of attention
+spreading across more input.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="instructions-given-to-a-model">Instructions given to a model<a href="#instructions-given-to-a-model" class="hash-link" aria-label="Direct link to Instructions given to a model" title="Direct link to Instructions given to a model" translate="no">​</a></h2>
+<p><strong>Prompt.</strong> The instruction for one turn.</p>
+<p><em>Technically:</em> one message in the <code>messages</code> array sent to the API, with <code>role: &quot;user&quot;</code>.</p>
+<p><strong>System prompt.</strong> Standing instructions given before the user&#x27;s message, usually not visible to the
+reader.</p>
+<p><em>Technically:</em> a separate <code>system</code> parameter on the API request, not part of <code>messages</code>. Project
+instructions and style settings are folded into it.</p>
+<p><strong>Skill.</strong> A folder of instructions and reference material, loaded only when its description matches
+the request.</p>
+<p><em>Technically:</em> a directory containing <code>SKILL.md</code> with YAML frontmatter (<code>name</code>, <code>description</code>), an
+optional body, and optional <code>references/</code> and <code>assets/</code> subfolders.</p>
+<p><strong>Progressive disclosure.</strong> Only a skill&#x27;s description sits in context by default.</p>
+<p><em>Technically:</em> three levels. Frontmatter always loaded, roughly 30 to 50 tokens per skill. The body
+loads when the skill fires. Reference files load only when the body points to them. This is why many
+skills can be installed without a context penalty.</p>
+<p><strong>Trigger description.</strong> The sentences in a skill&#x27;s frontmatter that decide whether it loads.</p>
+<p><em>Technically:</em> the <code>description</code> field, capped at 1,024 characters. The only text the model reads
+before deciding, so nothing in the body affects whether the skill fires.</p>
+<p><strong>Source hierarchy.</strong> A statement inside a skill saying which source wins when sources conflict.</p>
+<p><em>Technically:</em> prose in the <code>SKILL.md</code> body. Nothing enforces it - the model reads it and complies or
+does not, which is why it is worth testing rather than assuming.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tools-agents-and-mcp">Tools, agents, and MCP<a href="#tools-agents-and-mcp" class="hash-link" aria-label="Direct link to Tools, agents, and MCP" title="Direct link to Tools, agents, and MCP" translate="no">​</a></h2>
+<p><strong>Tool.</strong> Something a model can do rather than know - read a file, run a command, call an API.</p>
+<p><em>Technically:</em> a JSON schema declaring a name, a description, and typed parameters. The model emits a
+tool-use block; the client runs the code and returns the result.</p>
+<p><strong>Agent.</strong> A model running in a loop: decide, act, read the result, decide again.</p>
+<p><em>Technically:</em> a program that calls the API, executes any tool the response requests, appends the
+result to <code>messages</code>, and calls again until the model stops requesting tools.</p>
+<p><strong>Subagent.</strong> A separate agent instance given part of a task, with its own context window.</p>
+<p><em>Technically:</em> the parent agent calls a tool that starts a fresh conversation with its own system
+prompt and window, then receives only that conversation&#x27;s final output.</p>
+<p><strong>MCP, or Model Context Protocol.</strong> The standard for connecting a model to external tools and data.</p>
+<p><em>Technically:</em> a JSON-RPC protocol over stdio or HTTP. A client asks a server what it offers through
+<code>tools/list</code>, <code>resources/list</code>, and <code>prompts/list</code>, then calls <code>tools/call</code> to run one.</p>
+<p><strong>MCP server.</strong> A program that exposes tools, resources, and prompts over that protocol.</p>
+<p><em>Technically:</em> any process that speaks it. What a server reports can be captured as JSON and read
+directly, which is the starting point for documenting one.</p>
+<p><strong>Tool description.</strong> The text a model reads to decide whether to call a tool.</p>
+<p><em>Technically:</em> the <code>description</code> field in the tool&#x27;s JSON schema. Often generated from a docstring or
+annotation in the server&#x27;s source, so changing it may require a code change rather than a docs change.</p>
+<p><strong>Connector.</strong> A packaged MCP server that a product can switch on.</p>
+<p><em>Technically:</em> a stored server URL plus credentials. Enabling one injects all of its tool definitions
+into the context window before the first message, so each active connector has a cost.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="files-that-agents-read">Files that agents read<a href="#files-that-agents-read" class="hash-link" aria-label="Direct link to Files that agents read" title="Direct link to Files that agents read" translate="no">​</a></h2>
+<p><strong><code>CLAUDE.md</code>.</strong> Read by Claude Code when it opens a repository.</p>
+<p><em>Technically:</em> a markdown file at the repository root, loaded into every session automatically. A
+plain link to another file is read on demand; an <code>@path</code> import inlines that file every turn.</p>
+<p><strong><code>AGENTS.md</code>.</strong> The same purpose, read by coding agents other than Claude Code.</p>
+<p><em>Technically:</em> also a markdown file at the repository root. There is no shared schema - each tool
+decides what to do with it. Maintaining both files fully means they drift, so the rules belong in one
+with a pointer from the other.</p>
+<p><strong><code>llms.txt</code>.</strong> A machine-readable map of a published site, for models reading it from outside.</p>
+<p><em>Technically:</em> a markdown file served at the site root, listing pages and their purpose. Unrelated to
+the two files above, which govern an agent working inside the repository.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="git-github-and-ci">Git, GitHub, and CI<a href="#git-github-and-ci" class="hash-link" aria-label="Direct link to Git, GitHub, and CI" title="Direct link to Git, GitHub, and CI" translate="no">​</a></h2>
+<p><strong>Docs as code.</strong> Documentation kept in a repository, reviewed through pull requests, and published by
+a build process.</p>
+<p><em>Technically:</em> markdown files in git, a static site generator, and continuous integration. Here:
+Docusaurus building <code>docs/</code> and publishing to GitHub Pages.</p>
+<p><strong>Branch.</strong> A named line of work, and a snapshot of the files at that point.</p>
+<p><em>Technically:</em> a pointer to one commit. Checks run against what that commit contains, not against the
+repository&#x27;s newest state, so a branch created before a fix keeps failing on the thing the fix
+corrected.</p>
+<p><strong>Pull request.</strong> A request to merge a branch, with a diff to review and checks to pass.</p>
+<p><em>Technically:</em> a GitHub object linking two branches. Opening one, or pushing to it, triggers any
+workflow with an <code>on: pull_request</code> trigger.</p>
+<p><strong>GitHub Actions.</strong> GitHub&#x27;s automation service.</p>
+<p><em>Technically:</em> reads YAML from <code>.github/workflows/</code>, provisions a temporary virtual machine per job,
+runs the steps, and reports each job back as a named check on the pull request.</p>
+<p><strong>Workflow.</strong> A YAML file saying what runs and when.</p>
+<p><em>Technically:</em> a file in <code>.github/workflows/</code>, with <code>on:</code> for the trigger and <code>jobs:</code> for the work.</p>
+<p><strong>Job.</strong> One unit inside a workflow.</p>
+<p><em>Technically:</em> a key under <code>jobs:</code> with its own <code>runs-on</code> and <code>steps</code>. Jobs run in parallel unless
+told otherwise.</p>
+<p><strong>Action.</strong> A reusable step published by someone else.</p>
+<p><em>Technically:</em> referenced as <code>uses: owner/repo@version</code> inside a step.</p>
+<p><strong>Actions secret.</strong> An encrypted value a workflow can read.</p>
+<p><em>Technically:</em> stored under Settings, then Secrets and variables, then Actions. Read in a workflow as
+<code>${{ secrets.NAME }}</code>. A separate list from Codespaces secrets, which are injected as environment
+variables into a development container instead.</p>
+<p><strong>Ruleset.</strong> The repository setting that makes named checks required.</p>
+<p><em>Technically:</em> configured under Settings, then Rules. Needs enforcement set to active, a target
+branch, and each check named exactly as its job&#x27;s <code>name</code> field. Without it a failed check appears on
+the pull request but the merge still goes through.</p>
+<p><strong>Gate.</strong> A required check.</p>
+<p><em>Technically:</em> no separate mechanism - a check becomes a gate when a ruleset lists it. A style guide
+states a rule; a gate prevents a merge that breaks it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="linters-and-checkers">Linters and checkers<a href="#linters-and-checkers" class="hash-link" aria-label="Direct link to Linters and checkers" title="Direct link to Linters and checkers" translate="no">​</a></h2>
+<p><strong>Vale.</strong> A prose linter.</p>
+<p><em>Technically:</em> reads <code>.vale.ini</code> for <code>StylesPath</code> and <code>BasedOnStyles</code>, loads YAML rule files, and
+prints the file, line, and rule for each violation. Every rule file needs an <code>extends</code> key naming its
+type, or Vale refuses to load and exits without checking anything.</p>
+<p><strong>Rule scope.</strong> Which files a linter runs on.</p>
+<p><em>Technically:</em> set per tool - <code>files</code> for the Vale action, <code>globs</code> and <code>ignores</code> for markdownlint, path
+arguments for a link checker. Scope decides whether a gate is usable: pointed at deliberately
+unpolished archive files, no pull request would ever pass.</p>
+<p><strong>markdownlint.</strong> Checks markdown structure, including heading spacing, blank lines, and list
+formatting.</p>
+<p><em>Technically:</em> configured by <code>.markdownlint-cli2.jsonc</code>. Rules are numbered from <code>MD001</code> upward, and
+setting one to <code>false</code> disables it. A CI action and a local install can be different versions, which
+enforce different rule sets against the same file.</p>
+<p><strong>Link checker.</strong> Reports links pointing at things that do not exist.</p>
+<p><em>Technically:</em> here, lychee run through a GitHub action. Needs a root directory pointing at <code>static/</code>
+or root-relative image paths are reported as broken, and an offline flag to skip external URLs, which
+fail for reasons a repository cannot fix.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="conventions-used-in-this-repository">Conventions used in this repository<a href="#conventions-used-in-this-repository" class="hash-link" aria-label="Direct link to Conventions used in this repository" title="Direct link to Conventions used in this repository" translate="no">​</a></h2>
+<p><strong><code>[VERIFY: ...]</code>.</strong> A claim no source confirms.</p>
+<p><em>Technically:</em> plain text in a markdown file, collected into an open-items section at the end of the
+page. Nothing enforces it - a convention, not a check.</p>
+<p><strong><code>[UNRELEASED]</code>.</strong> Content drawn from an input describing behaviour that is not yet available.</p>
+<p><em>Technically:</em> the same - a text marker, removed by hand once the release ships.</p>
+<p><strong>Baseline.</strong> A measurement taken before any change, so a later measurement can be compared against
+it.</p>
+<p><em>Technically:</em> a recorded score plus frozen copies of the files being measured. Editing them before
+recording the baseline destroys the comparison permanently, which is why the two skills under
+measurement carry a freeze rule.</p>
+<p><strong>Trigger score.</strong> Out of a fixed set of test prompts, how many load the intended skill.</p>
+<p><em>Technically:</em> run by hand. Each prompt goes into a fresh conversation and the skill that fires is
+recorded. No harness and no code.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="adding-a-term">Adding a term<a href="#adding-a-term" class="hash-link" aria-label="Direct link to Adding a term" title="Direct link to Adding a term" translate="no">​</a></h2>
+<p>Add the entry to the section it belongs in, alphabetically is not required - grouping by section
+matters more than ordering inside one. Give it a definition and a <code>*Technically:*</code> line. If the
+technical line would only restate the definition, the term probably does not need an entry.</p>
+<p>Leave a blank line between the definition and its technical line, or markdownlint will report the
+heading spacing.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/orlee-gillis/ridgeline-docs/edit/main/docs/pipeline-and-ai-terms.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/ridgeline-docs/marketing-work-sample/one-pager/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">One-pager</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#how-models-read-input" class="table-of-contents__link toc-highlight">How models read input</a></li><li><a href="#instructions-given-to-a-model" class="table-of-contents__link toc-highlight">Instructions given to a model</a></li><li><a href="#tools-agents-and-mcp" class="table-of-contents__link toc-highlight">Tools, agents, and MCP</a></li><li><a href="#files-that-agents-read" class="table-of-contents__link toc-highlight">Files that agents read</a></li><li><a href="#git-github-and-ci" class="table-of-contents__link toc-highlight">Git, GitHub, and CI</a></li><li><a href="#linters-and-checkers" class="table-of-contents__link toc-highlight">Linters and checkers</a></li><li><a href="#conventions-used-in-this-repository" class="table-of-contents__link toc-highlight">Conventions used in this repository</a></li><li><a href="#adding-a-term" class="table-of-contents__link toc-highlight">Adding a term</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Ridgeline is a fictional product. This site is a work example of an AI-automated documentation project.</div></div></div></footer></div>
+</body>
+</html>

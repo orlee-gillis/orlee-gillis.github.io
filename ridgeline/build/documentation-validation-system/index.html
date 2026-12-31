@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-documentation-validation-system" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Documentation Validation System | Ridgeline Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://orlee-gillis.github.io/ridgeline-docs/documentation-validation-system/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Documentation Validation System | Ridgeline Documentation"><meta data-rh="true" name="description" content="A composable multi-type validation pipeline demonstrating docs-as-code architecture with variable documentation needs"><meta data-rh="true" property="og:description" content="A composable multi-type validation pipeline demonstrating docs-as-code architecture with variable documentation needs"><link data-rh="true" rel="icon" href="/ridgeline-docs/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://orlee-gillis.github.io/ridgeline-docs/documentation-validation-system/"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/documentation-validation-system/" hreflang="en"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/documentation-validation-system/" hreflang="x-default"><link rel="stylesheet" href="/ridgeline-docs/assets/css/styles.7c5ff56e.css">
+<script src="/ridgeline-docs/assets/js/runtime~main.10194e3e.js" defer="defer"></script>
+<script src="/ridgeline-docs/assets/js/main.c9c69b58.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/ridgeline-docs/"><b class="navbar__title text--truncate">Ridgeline Docs</b></a><a class="navbar__item navbar__link" href="/ridgeline-docs/">Documentation</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><main class="docMainContainer_TBSr docMainContainerEnhanced_lQrH"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Documentation Validation System</h1></header><p>This page describes Ridgeline&#x27;s documentation validation and drafting system—a composable architecture that validates and generates documentation when <strong>not all documentation types are needed for every feature</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-problem">The Problem<a href="#the-problem" class="hash-link" aria-label="Direct link to The Problem" title="Direct link to The Problem" translate="no">​</a></h2>
+<p>Cloud security features have diverse documentation needs depending on their phase and audience:</p>
+<table><thead><tr><th>Phase</th><th>Type</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Phase 1</strong></td><td>API Reference</td><td>Developers: &quot;What are the endpoints and how do I call them?&quot;</td></tr><tr><td><strong>Phase 1</strong></td><td>MCP Tool Reference</td><td>Developers: &quot;What are the tool definitions and parameters?&quot;</td></tr><tr><td><strong>Phase 2</strong></td><td>User Guide</td><td>Security teams: &quot;How do I use this feature?&quot;</td></tr><tr><td><strong>Phase 3</strong></td><td>LLM Documentation</td><td>AI agents: &quot;What can you do with this?&quot;</td></tr></tbody></table>
+<p>But not every feature goes through all phases simultaneously. Some features might need:</p>
+<ul>
+<li class="">Only REST API reference (backend service, no UI)</li>
+<li class="">Only MCP tool reference (callable functions, no HTTP API)</li>
+<li class="">REST API + MCP tools (both programmatic interfaces)</li>
+<li class="">API + user guide (developer tool + end-user UI)</li>
+<li class="">API + LLM docs but no user guide (developer tool)</li>
+<li class="">All four (full-stack feature)</li>
+</ul>
+<p><strong>The challenge:</strong> How to validate documentation when documentation types are variable, not fixed?</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="solution-composable-validators--intelligent-orchestration">Solution: Composable Validators + Intelligent Orchestration<a href="#solution-composable-validators--intelligent-orchestration" class="hash-link" aria-label="Direct link to Solution: Composable Validators + Intelligent Orchestration" title="Direct link to Solution: Composable Validators + Intelligent Orchestration" translate="no">​</a></h2>
+<p>The system consists of <strong>6 independent Skills</strong> that compose into a powerful validation pipeline:</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="architecture-overview">Architecture Overview<a href="#architecture-overview" class="hash-link" aria-label="Direct link to Architecture Overview" title="Direct link to Architecture Overview" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">PRD Input</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    ↓</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">┌─────────────────────────────────────┐</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">│  Stage 0: Generic Validation        │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">│  documentation-input-validator      │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">│  Checks: name, purpose, scope,      │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">│          audience, workflows,       │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">│          constraints (universal)    │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">└─────────────────────────────────────┘</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    ↓ (if passes)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    ├─→ Stage 1: Type-Specific Validation (selected types only)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   ├─ api-reference-validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   │   (endpoints, methods, parameters, responses, error codes, examples)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   ├─ mcp-tool-reference-validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   │   (tool names, parameters, returns, examples, errors)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   ├─ user-guide-validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   │   (task workflows, prerequisites, troubleshooting)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │   └─ llm-docs-validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │       (decision logic, completeness, error scenarios)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    │</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    └─→ Stage 2: Optional Draft Generation</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">        ├─ API reference draft</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">        ├─ MCP tool reference draft</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">        ├─ User guide draft</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">        └─ LLM documentation draft</span><br></div></code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="key-design-principles">Key Design Principles<a href="#key-design-principles" class="hash-link" aria-label="Direct link to Key Design Principles" title="Direct link to Key Design Principles" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-no-stage-overlap">1. No Stage Overlap<a href="#1-no-stage-overlap" class="hash-link" aria-label="Direct link to 1. No Stage Overlap" title="Direct link to 1. No Stage Overlap" translate="no">​</a></h4>
+<ul>
+<li class=""><strong>Stage 0</strong> checks items universal to all features (runs once)</li>
+<li class=""><strong>Stage 1</strong> checks ONLY type-specific items (no re-checking Stage 0)</li>
+<li class="">Result: Efficient, no redundant validation</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-composable-not-monolithic">2. Composable, Not Monolithic<a href="#2-composable-not-monolithic" class="hash-link" aria-label="Direct link to 2. Composable, Not Monolithic" title="Direct link to 2. Composable, Not Monolithic" translate="no">​</a></h4>
+<p>Each validator is independent:</p>
+<ul>
+<li class="">Can run standalone (users get deep feedback on one type)</li>
+<li class="">Can be used together (orchestrator coordinates multiple types)</li>
+<li class="">New doc types add new validators (don&#x27;t modify existing ones)</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-flexible-type-selection">3. Flexible Type Selection<a href="#3-flexible-type-selection" class="hash-link" aria-label="Direct link to 3. Flexible Type Selection" title="Direct link to 3. Flexible Type Selection" translate="no">​</a></h4>
+<p>Two modes for determining which doc types are needed:</p>
+<p><strong>Configuration-Driven</strong> (for established features):</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token punctuation" style="color:rgb(199, 146, 234)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;feature_name&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;Unauthorized Agent Access Detection&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;documentation_types&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(199, 146, 234)">[</span><span class="token string" style="color:rgb(195, 232, 141)">&quot;mcp-tools&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;user-guide&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;llm-docs&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain"></span><span class="token punctuation" style="color:rgb(199, 146, 234)">}</span><br></div></code></pre></div></div>
+<p>Repeatable, automation-friendly, works in CI.</p>
+<p><strong>Interactive Discovery</strong> (for new features):</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">Q1: Does this expose a REST API?</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    → Yes = need API reference validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Q2: Does this expose MCP tools or other programmatic interfaces?</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    → Yes = need MCP tools validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Q3: Do end users interact with this directly?</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    → Yes = need user guide validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">Q4: Should AI systems understand this?</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    → Yes = need LLM docs validator</span><br></div></code></pre></div></div>
+<p>Low barrier to entry, helps users discover what they need.</p>
+<p><strong>Per-Run Override:</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">/documentation-orchestrator --types api-docs,llm-docs</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain"># Skips MCP tools and user guide validators</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="workflow-example-unauthorized-agent-access">Workflow Example: Unauthorized Agent Access<a href="#workflow-example-unauthorized-agent-access" class="hash-link" aria-label="Direct link to Workflow Example: Unauthorized Agent Access" title="Direct link to Workflow Example: Unauthorized Agent Access" translate="no">​</a></h2>
+<p>Here&#x27;s how the system works for a real feature:</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1-configuration">Step 1: Configuration<a href="#step-1-configuration" class="hash-link" aria-label="Direct link to Step 1: Configuration" title="Direct link to Step 1: Configuration" translate="no">​</a></h3>
+<p>Create <code>.claude/documentation-config.json</code>:</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token punctuation" style="color:rgb(199, 146, 234)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;feature_name&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;Unauthorized Agent Access Detection&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;documentation_types&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(199, 146, 234)">[</span><span class="token string" style="color:rgb(195, 232, 141)">&quot;api-docs&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;mcp-tools&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;llm-docs&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain"></span><span class="token punctuation" style="color:rgb(199, 146, 234)">}</span><br></div></code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2-run-orchestrator">Step 2: Run Orchestrator<a href="#step-2-run-orchestrator" class="hash-link" aria-label="Direct link to Step 2: Run Orchestrator" title="Direct link to Step 2: Run Orchestrator" translate="no">​</a></h3>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">/documentation-orchestrator</span><br></div></code></pre></div></div>
+<p>The orchestrator reads the config and determines:</p>
+<ul>
+<li class=""><strong>Yes</strong> to API reference (has REST endpoints)</li>
+<li class=""><strong>Yes</strong> to MCP tool reference (has tool definitions)</li>
+<li class=""><strong>No</strong> to user guide (no UI for end users)</li>
+<li class=""><strong>Yes</strong> to LLM docs (AI agents should understand it)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3-stage-0-validation">Step 3: Stage 0 Validation<a href="#step-3-stage-0-validation" class="hash-link" aria-label="Direct link to Step 3: Stage 0 Validation" title="Direct link to Step 3: Stage 0 Validation" translate="no">​</a></h3>
+<p>Generic PRD completeness check runs once:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Feature name: &quot;Unauthorized Agent Access Detection&quot;</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Purpose: Detect tool calls outside declared scope</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Scope: What&#x27;s in/out clearly stated</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Audience: Security teams, platform engineers</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Workflows: Complete detection workflow documented</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Constraints: Read-only, lookback window limits</span><br></div></code></pre></div></div>
+<p>If Stage 0 passes → proceed to Stage 1</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4-stage-1-validation">Step 4: Stage 1 Validation<a href="#step-4-stage-1-validation" class="hash-link" aria-label="Direct link to Step 4: Stage 1 Validation" title="Direct link to Step 4: Stage 1 Validation" translate="no">​</a></h3>
+<p>Only the selected validators run (no wasted effort):</p>
+<p><strong>API Reference Validator:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Endpoints: GET /api/get_unauthorized_access, GET /api/get_remediation_options</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ HTTP methods: GET documented for each endpoint</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Parameters: identity_id (path), severity_threshold (query), days_back (query) fully specified</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Response schema: Finding objects with all fields, types, nullable indicators</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ HTTP status codes: 200, 400, 404, 429, 500 documented with error responses</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Examples: Real success and error response examples</span><br></div></code></pre></div></div>
+<p><strong>MCP Tool Validator:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Tool names: get_unauthorized_access, get_remediation_options</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Parameters: identity_id (string), severity_threshold (enum), days_back (int)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Return values: Finding objects with all fields documented</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Error scenarios: 404 not found, 400 invalid parameter, 429 rate limit</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Examples: Real success and error responses</span><br></div></code></pre></div></div>
+<p><strong>LLM Docs Validator:</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Decision logic: When to use this vs. get_actual_access</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Completeness: All params, returns, errors documented</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Examples: Success and error cases provided</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Self-contained: No external references needed</span><br></div></code></pre></div></div>
+<p>If all Stage 1 validators pass → offer to generate drafts</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-5-stage-2-drafts">Step 5: Stage 2 Drafts<a href="#step-5-stage-2-drafts" class="hash-link" aria-label="Direct link to Step 5: Stage 2 Drafts" title="Direct link to Step 5: Stage 2 Drafts" translate="no">​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ api-docs: Generate API reference page (endpoints, parameters, responses, examples)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ mcp-tools: Generate tool reference page</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ llm-docs: Generate LLM-ingestible documentation</span><br></div></code></pre></div></div>
+<p>Each draft is ready for human review and editing.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-skills">The Skills<a href="#the-skills" class="hash-link" aria-label="Direct link to The Skills" title="Direct link to The Skills" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="documentation-input-validator-stage-0"><code>documentation-input-validator</code> (Stage 0)<a href="#documentation-input-validator-stage-0" class="hash-link" aria-label="Direct link to documentation-input-validator-stage-0" title="Direct link to documentation-input-validator-stage-0" translate="no">​</a></h3>
+<p>Generic PRD completeness for all doc types.</p>
+<p><strong>Checks:</strong></p>
+<ul>
+<li class="">Feature identity (name, purpose, source)</li>
+<li class="">Scope (included, excluded, boundaries)</li>
+<li class="">Audience and use cases</li>
+<li class="">At least one complete workflow</li>
+<li class="">Key actors/entities</li>
+<li class="">Known constraints/limitations</li>
+<li class="">Error handling and edge cases</li>
+</ul>
+<p><strong>Output:</strong> Completeness report (ready/incomplete/needs clarification)</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="api-reference-validator-stage-12"><code>api-reference-validator</code> (Stage 1+2)<a href="#api-reference-validator-stage-12" class="hash-link" aria-label="Direct link to api-reference-validator-stage-12" title="Direct link to api-reference-validator-stage-12" translate="no">​</a></h3>
+<p>REST API specification validation and drafting.</p>
+<p><strong>Stage 1 checks:</strong></p>
+<ul>
+<li class="">Endpoints (paths, HTTP methods)</li>
+<li class="">Request parameters (query, path, body; types, constraints, defaults, where to get them)</li>
+<li class="">Response structures (status codes, body schemas, nested objects, nullable fields)</li>
+<li class="">Real, verified examples (success + error cases)</li>
+<li class="">All HTTP status codes and error scenarios</li>
+<li class="">Authentication and authorization requirements</li>
+<li class="">Rate limits and other constraints</li>
+</ul>
+<p><strong>Stage 2 output:</strong> API reference page with Endpoint → Request → Response → Examples → Constraints → Notes</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mcp-tool-reference-validator-stage-12"><code>mcp-tool-reference-validator</code> (Stage 1+2)<a href="#mcp-tool-reference-validator-stage-12" class="hash-link" aria-label="Direct link to mcp-tool-reference-validator-stage-12" title="Direct link to mcp-tool-reference-validator-stage-12" translate="no">​</a></h3>
+<p>MCP tool specification validation and drafting.</p>
+<p><strong>Stage 1 checks:</strong></p>
+<ul>
+<li class="">Tool names (e.g., <code>list_ai_identities</code>)</li>
+<li class="">Parameters (types, constraints, where to get them)</li>
+<li class="">Return values (structure, types, nullable fields)</li>
+<li class="">Real, verified examples</li>
+<li class="">All error scenarios (HTTP codes, responses, recovery)</li>
+<li class="">Relationships to other tools</li>
+</ul>
+<p><strong>Stage 2 output:</strong> Tool reference page with Purpose → Parameters → Returns → Examples → Notes</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="user-guide-validator-stage-12"><code>user-guide-validator</code> (Stage 1+2)<a href="#user-guide-validator-stage-12" class="hash-link" aria-label="Direct link to user-guide-validator-stage-12" title="Direct link to user-guide-validator-stage-12" translate="no">​</a></h3>
+<p>Task-oriented user documentation validation and drafting.</p>
+<p><strong>Stage 1 checks:</strong></p>
+<ul>
+<li class="">Complete task workflows (start to finish)</li>
+<li class="">Prerequisites and setup</li>
+<li class="">Success criteria and result interpretation</li>
+<li class="">Troubleshooting for common failure modes</li>
+<li class="">Real-world example scenarios</li>
+<li class="">Related tasks and next steps</li>
+</ul>
+<p><strong>Stage 2 output:</strong> User guide with Before You Start → Steps → Example → Success Criteria → Troubleshooting → Next Steps</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="llm-docs-validator-stage-12"><code>llm-docs-validator</code> (Stage 1+2)<a href="#llm-docs-validator-stage-12" class="hash-link" aria-label="Direct link to llm-docs-validator-stage-12" title="Direct link to llm-docs-validator-stage-12" translate="no">​</a></h3>
+<p>LLM-ingestible documentation validation and drafting.</p>
+<p><strong>Stage 1 checks:</strong></p>
+<ul>
+<li class="">Self-contained specification (no external references)</li>
+<li class="">All parameters/outputs fully documented</li>
+<li class="">Decision logic (when to use this vs. alternatives)</li>
+<li class="">Error scenarios with recovery steps</li>
+<li class="">Real examples (success and error cases)</li>
+</ul>
+<p><strong>Stage 2 output:</strong> Compact, highly-structured documentation for AI reasoning</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="documentation-orchestrator-coordinator"><code>documentation-orchestrator</code> (Coordinator)<a href="#documentation-orchestrator-coordinator" class="hash-link" aria-label="Direct link to documentation-orchestrator-coordinator" title="Direct link to documentation-orchestrator-coordinator" translate="no">​</a></h3>
+<p>Determines which doc types are needed, runs Stage 0 once, then Stage 1 for selected types, optionally generates Stage 2 drafts.</p>
+<p><strong>Modes:</strong></p>
+<ul>
+<li class=""><strong>Config-driven:</strong> Reads <code>.claude/documentation-config.json</code></li>
+<li class=""><strong>Interactive:</strong> Asks 4 questions about the feature (REST API, MCP tools, user guides, AI/LLM docs)</li>
+<li class=""><strong>Override:</strong> <code>--types api-docs,llm-docs</code> forces specific types</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="templates-and-publishing">Templates and Publishing<a href="#templates-and-publishing" class="hash-link" aria-label="Direct link to Templates and Publishing" title="Direct link to Templates and Publishing" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="two-flow-architecture">Two-Flow Architecture<a href="#two-flow-architecture" class="hash-link" aria-label="Direct link to Two-Flow Architecture" title="Direct link to Two-Flow Architecture" translate="no">​</a></h3>
+<p>The system separates <strong>authoring</strong> (validators) from <strong>publishing</strong> (CI gates):</p>
+<p><strong>Flow 1: Authoring (Validators)</strong></p>
+<ol>
+<li class="">Run a validator (<code>/api-reference-validator</code>, <code>/mcp-tool-reference-validator</code>, etc.)</li>
+<li class="">Validator generates a draft with <strong>auto-tagged frontmatter</strong> (template field pre-populated)</li>
+<li class=""><strong>Human review:</strong> Edit the draft as needed</li>
+<li class=""><strong>Commit:</strong> Push the draft to your feature branch (template tag already in frontmatter)</li>
+</ol>
+<p><strong>Flow 2: Publishing (CI Gates)</strong></p>
+<ol>
+<li class=""><strong>Pull request:</strong> Open a PR to merge your feature branch</li>
+<li class=""><strong>CI validation:</strong> Gates check the page&#x27;s template tag and validate accordingly</li>
+<li class=""><strong>Merge:</strong> Once CI passes, merge to main (gates in <code>.github/workflows/</code> enforce template-specific requirements)</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="doc-type--template-mapping">Doc Type → Template Mapping<a href="#doc-type--template-mapping" class="hash-link" aria-label="Direct link to Doc Type → Template Mapping" title="Direct link to Doc Type → Template Mapping" translate="no">​</a></h3>
+<p>Each documentation type maps to one or more templates:</p>
+<table><thead><tr><th>Doc Type</th><th>Template</th><th>Generated By</th><th>Notes</th></tr></thead><tbody><tr><td><strong>API Reference</strong></td><td><code>api-reference</code></td><td><code>api-reference-validator</code></td><td>Auto-tagged. Single template.</td></tr><tr><td><strong>MCP Tool Reference</strong></td><td><code>mcp-tool-reference</code></td><td><code>mcp-tool-reference-validator</code></td><td>Auto-tagged. Single template.</td></tr><tr><td><strong>User Guide</strong></td><td><code>parent-report</code>, <code>child-report</code>, or <code>workflow-methodology</code></td><td><code>user-guide-validator</code></td><td><strong>Interactive selection.</strong> Validator asks which template fits your guide (high-level overview, specific task, or step-by-step process).</td></tr><tr><td><strong>LLM Documentation</strong></td><td><code>llm-docs</code></td><td><code>llm-docs-validator</code></td><td>Auto-tagged. Single template.</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="auto-tagging-vs-interactive-selection">Auto-Tagging vs. Interactive Selection<a href="#auto-tagging-vs-interactive-selection" class="hash-link" aria-label="Direct link to Auto-Tagging vs. Interactive Selection" title="Direct link to Auto-Tagging vs. Interactive Selection" translate="no">​</a></h3>
+<p><strong>Auto-tagged validators</strong> add the template field automatically:</p>
+<ul>
+<li class=""><code>api-reference-validator</code> generates: <code>template: api-reference</code></li>
+<li class=""><code>mcp-tool-reference-validator</code> generates: <code>template: mcp-tool-reference</code></li>
+<li class=""><code>llm-docs-validator</code> generates: <code>template: llm-docs</code></li>
+</ul>
+<p><strong>Interactive validators</strong> ask a clarifying question:</p>
+<ul>
+<li class=""><code>user-guide-validator</code> asks: &quot;What type of guide is this?&quot; and generates the selected template (<code>parent-report</code>, <code>child-report</code>, or <code>workflow-methodology</code>)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="draft-workflow-staging-and-promotion">Draft Workflow: Staging and Promotion<a href="#draft-workflow-staging-and-promotion" class="hash-link" aria-label="Direct link to Draft Workflow: Staging and Promotion" title="Direct link to Draft Workflow: Staging and Promotion" translate="no">​</a></h3>
+<p>Validator-generated drafts don&#x27;t go directly to <code>docs/</code>. Instead, they land in <code>ai-workflow/drafts/</code> to keep authoring separate from publication:</p>
+<p><strong>Step 1: Validator generates draft</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">/api-reference-validator</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">→ Writes: ai-workflow/drafts/api-reference-&lt;feature-name&gt;.md</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">→ Frontmatter includes: template: api-reference</span><br></div></code></pre></div></div>
+<p><strong>Step 2: User reviews and edits</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">User opens ai-workflow/drafts/api-reference-&lt;feature-name&gt;.md</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">User reviews frontmatter and content</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">User makes edits as needed (validator output is always just a starting point)</span><br></div></code></pre></div></div>
+<p><strong>Step 3: User promotes to publication</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">When satisfied:</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">→ User moves file: ai-workflow/drafts/api-reference-&lt;feature-name&gt;.md → docs/api-reference-&lt;feature-name&gt;.md</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">→ User commits: git add docs/api-reference-&lt;feature-name&gt;.md</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">→ User pushes to feature branch</span><br></div></code></pre></div></div>
+<p><strong>Step 4: CI gates validate on PR</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">User opens PR to main</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">CI gates check template tag and validate:</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  - validate-api-reference checks the template: api-reference tag</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  - Other gates run advisory checks</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">PR can merge once all checks pass</span><br></div></code></pre></div></div>
+<p><strong>Why this staging approach?</strong></p>
+<ul>
+<li class="">✅ Drafts are never accidentally published (safe in <code>ai-workflow/drafts/</code>)</li>
+<li class="">✅ User has full control over when to promote to <code>docs/</code></li>
+<li class="">✅ Follows CLAUDE.md conventions (drafts/ is evidence, docs/ is source of truth)</li>
+<li class="">✅ Clear workflow: author → review → publish</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-design">Why This Design?<a href="#why-this-design" class="hash-link" aria-label="Direct link to Why This Design?" title="Direct link to Why This Design?" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Validators are pre-publication tools</strong> — they help you draft and catch gaps before committing</li>
+<li class=""><strong>Templates are publication metadata</strong> — they tell CI gates which requirements to enforce</li>
+<li class=""><strong>Two flows separate concerns</strong> — authoring flexibility + gated publication consistency</li>
+<li class=""><strong>Auto-tagging where possible</strong> — reduces friction for deterministic cases (API docs, tool reference, LLM docs)</li>
+<li class=""><strong>Interactive where needed</strong> — user guides need human judgment about structure/audience fit</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="design-thinking">Design Thinking<a href="#design-thinking" class="hash-link" aria-label="Direct link to Design Thinking" title="Direct link to Design Thinking" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-composable-over-monolithic">Why Composable Over Monolithic?<a href="#why-composable-over-monolithic" class="hash-link" aria-label="Direct link to Why Composable Over Monolithic?" title="Direct link to Why Composable Over Monolithic?" translate="no">​</a></h3>
+<p>A monolithic validator would:</p>
+<ul>
+<li class="">❌ Force all types to run every time</li>
+<li class="">❌ Be hard to extend (adding new type requires rewriting core)</li>
+<li class="">❌ Prevent users from getting deep feedback on one type</li>
+</ul>
+<p>Composable validators:</p>
+<ul>
+<li class="">✅ Only run selected types</li>
+<li class="">✅ New types add new validators (no modification to existing)</li>
+<li class="">✅ Users can run individual validators for focused feedback</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-config--interactive-not-just-one">Why Config + Interactive, Not Just One?<a href="#why-config--interactive-not-just-one" class="hash-link" aria-label="Direct link to Why Config + Interactive, Not Just One?" title="Direct link to Why Config + Interactive, Not Just One?" translate="no">​</a></h3>
+<p><strong>Config-only approach:</strong></p>
+<ul>
+<li class="">✅ Repeatable for established features</li>
+<li class="">❌ Friction for new features (need setup first)</li>
+<li class="">❌ Doesn&#x27;t scale well for automation discovery</li>
+</ul>
+<p><strong>Interactive-only approach:</strong></p>
+<ul>
+<li class="">✅ Good for discovery and new features</li>
+<li class="">❌ Slow for repeated runs</li>
+<li class="">❌ Doesn&#x27;t work well in CI</li>
+</ul>
+<p><strong>Config + Interactive with fallback:</strong></p>
+<ul>
+<li class="">✅ Repeatable for established features</li>
+<li class="">✅ Discovery-friendly for new features</li>
+<li class="">✅ Works in CI and interactive contexts</li>
+<li class="">✅ Per-run overrides for flexibility</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-no-stage-0-duplication">Why No Stage 0 Duplication?<a href="#why-no-stage-0-duplication" class="hash-link" aria-label="Direct link to Why No Stage 0 Duplication?" title="Direct link to Why No Stage 0 Duplication?" translate="no">​</a></h3>
+<p>Stage 0 checks generic items once. Stage 1 checks ONLY type-specific items.</p>
+<p><strong>Why?</strong></p>
+<ul>
+<li class="">Efficient (no redundant checking)</li>
+<li class="">Clear separation of concerns</li>
+<li class="">Each validator handles only its domain</li>
+</ul>
+<p><strong>Trade-off:</strong></p>
+<ul>
+<li class="">Requires careful checklist curation</li>
+<li class="">But eliminates confusion about which validator checks what</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="extensibility">Extensibility<a href="#extensibility" class="hash-link" aria-label="Direct link to Extensibility" title="Direct link to Extensibility" translate="no">​</a></h2>
+<p>The architecture scales to new documentation types. For example, REST API documentation was added as the 4th type:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token plain">Added REST API documentation:</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Created api-reference-validator (Stage 1+2)</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Added &quot;api-docs&quot; to config schema</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ Added Q1 (REST API) to interactive flow</span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">✓ No changes needed to Stage 0 or orchestrator core logic</span><br></div></code></pre></div></div>
+<p>To add another type (e.g., GraphQL schema validation):</p>
+<ol>
+<li class="">Create <code>graphql-schema-validator</code> (Stage 1+2)</li>
+<li class="">Add <code>&quot;graphql-docs&quot;</code> to config schema enum</li>
+<li class="">Add question about GraphQL to interactive flow</li>
+<li class="">Orchestrator automatically discovers and uses it</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="portfolio-value">Portfolio Value<a href="#portfolio-value" class="hash-link" aria-label="Direct link to Portfolio Value" title="Direct link to Portfolio Value" translate="no">​</a></h2>
+<p>This system demonstrates:</p>
+<ol>
+<li class=""><strong>Architectural Thinking</strong>
+<ul>
+<li class="">Composable design (vs. monolithic)</li>
+<li class="">Stage separation (vs. overlap)</li>
+<li class="">Configuration-driven (vs. hardcoded)</li>
+</ul>
+</li>
+<li class=""><strong>Solving Real Constraints</strong>
+<ul>
+<li class="">&quot;Not all features need all doc types&quot;</li>
+<li class="">Supporting both established and new features</li>
+<li class="">Balancing flexibility and repeatability</li>
+</ul>
+</li>
+<li class=""><strong>Design Trade-Offs</strong>
+<ul>
+<li class="">Simple vs. flexible (chose flexible)</li>
+<li class="">Monolithic vs. composable (chose composable)</li>
+<li class="">Config vs. discovery (chose both with fallback)</li>
+</ul>
+</li>
+<li class=""><strong>Documentation as Code</strong>
+<ul>
+<li class="">Validation rules are code</li>
+<li class="">Checklists are processable documents</li>
+<li class="">Orchestration is deterministic</li>
+</ul>
+</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="whats-next">What&#x27;s Next<a href="#whats-next" class="hash-link" aria-label="Direct link to What&#x27;s Next" title="Direct link to What&#x27;s Next" translate="no">​</a></h2>
+<p>Future extensions planned:</p>
+<ul>
+<li class=""><strong>GraphQL Documentation Validator</strong> (for GraphQL schemas)</li>
+<li class=""><strong>OpenAPI Integration</strong> (for existing Swagger/OpenAPI specs)</li>
+<li class=""><strong>Performance Benchmarking</strong> (which validators are fastest)</li>
+<li class=""><strong>CI/CD Integration</strong> (automated validation in GitHub Actions)</li>
+<li class=""><strong>Auto-remediation</strong> (suggest fixes for common missing documentation)</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="learn-more">Learn More<a href="#learn-more" class="hash-link" aria-label="Direct link to Learn More" title="Direct link to Learn More" translate="no">​</a></h2>
+<p><strong>Reference Documentation (in repository):</strong></p>
+<ul>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/documentation-input-validator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">documentation-input-validator</a> — Stage 0 validation</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/api-reference-validator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">api-reference-validator</a> — REST APIs</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/mcp-tool-reference-validator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">mcp-tool-reference-validator</a> — MCP tools</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/user-guide-validator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">user-guide-validator</a> — User guides</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/llm-docs-validator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">llm-docs-validator</a> — LLM documentation</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/skills/documentation-orchestrator/SKILL.md" target="_blank" rel="noopener noreferrer" class="">documentation-orchestrator</a> — Coordination</li>
+</ul>
+<p><strong>Process Documentation (in repository):</strong></p>
+<ul>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/decisions/multi-type-validation-architecture.md" target="_blank" rel="noopener noreferrer" class="">Design Decision Document</a> — Architecture and trade-offs</li>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/inputs/documentation-validation-system-brief.md" target="_blank" rel="noopener noreferrer" class="">Problem Brief</a> — Requirements and constraints</li>
+</ul>
+<p><strong>Case Studies:</strong></p>
+<ul>
+<li class=""><a href="https://github.com/orlee-gillis/ridgeline-docs/blob/main/ai-workflow/inputs/orchestrator-showcase-uax.md" target="_blank" rel="noopener noreferrer" class="">Orchestrator Showcase (Unauthorized Agent Access)</a> — Real example of the system in action</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/orlee-gillis/ridgeline-docs/edit/main/docs/documentation-validation-system.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#the-problem" class="table-of-contents__link toc-highlight">The Problem</a></li><li><a href="#solution-composable-validators--intelligent-orchestration" class="table-of-contents__link toc-highlight">Solution: Composable Validators + Intelligent Orchestration</a><ul><li><a href="#architecture-overview" class="table-of-contents__link toc-highlight">Architecture Overview</a></li><li><a href="#key-design-principles" class="table-of-contents__link toc-highlight">Key Design Principles</a></li></ul></li><li><a href="#workflow-example-unauthorized-agent-access" class="table-of-contents__link toc-highlight">Workflow Example: Unauthorized Agent Access</a><ul><li><a href="#step-1-configuration" class="table-of-contents__link toc-highlight">Step 1: Configuration</a></li><li><a href="#step-2-run-orchestrator" class="table-of-contents__link toc-highlight">Step 2: Run Orchestrator</a></li><li><a href="#step-3-stage-0-validation" class="table-of-contents__link toc-highlight">Step 3: Stage 0 Validation</a></li><li><a href="#step-4-stage-1-validation" class="table-of-contents__link toc-highlight">Step 4: Stage 1 Validation</a></li><li><a href="#step-5-stage-2-drafts" class="table-of-contents__link toc-highlight">Step 5: Stage 2 Drafts</a></li></ul></li><li><a href="#the-skills" class="table-of-contents__link toc-highlight">The Skills</a><ul><li><a href="#documentation-input-validator-stage-0" class="table-of-contents__link toc-highlight"><code>documentation-input-validator</code> (Stage 0)</a></li><li><a href="#api-reference-validator-stage-12" class="table-of-contents__link toc-highlight"><code>api-reference-validator</code> (Stage 1+2)</a></li><li><a href="#mcp-tool-reference-validator-stage-12" class="table-of-contents__link toc-highlight"><code>mcp-tool-reference-validator</code> (Stage 1+2)</a></li><li><a href="#user-guide-validator-stage-12" class="table-of-contents__link toc-highlight"><code>user-guide-validator</code> (Stage 1+2)</a></li><li><a href="#llm-docs-validator-stage-12" class="table-of-contents__link toc-highlight"><code>llm-docs-validator</code> (Stage 1+2)</a></li><li><a href="#documentation-orchestrator-coordinator" class="table-of-contents__link toc-highlight"><code>documentation-orchestrator</code> (Coordinator)</a></li></ul></li><li><a href="#templates-and-publishing" class="table-of-contents__link toc-highlight">Templates and Publishing</a><ul><li><a href="#two-flow-architecture" class="table-of-contents__link toc-highlight">Two-Flow Architecture</a></li><li><a href="#doc-type--template-mapping" class="table-of-contents__link toc-highlight">Doc Type → Template Mapping</a></li><li><a href="#auto-tagging-vs-interactive-selection" class="table-of-contents__link toc-highlight">Auto-Tagging vs. Interactive Selection</a></li><li><a href="#draft-workflow-staging-and-promotion" class="table-of-contents__link toc-highlight">Draft Workflow: Staging and Promotion</a></li><li><a href="#why-this-design" class="table-of-contents__link toc-highlight">Why This Design?</a></li></ul></li><li><a href="#design-thinking" class="table-of-contents__link toc-highlight">Design Thinking</a><ul><li><a href="#why-composable-over-monolithic" class="table-of-contents__link toc-highlight">Why Composable Over Monolithic?</a></li><li><a href="#why-config--interactive-not-just-one" class="table-of-contents__link toc-highlight">Why Config + Interactive, Not Just One?</a></li><li><a href="#why-no-stage-0-duplication" class="table-of-contents__link toc-highlight">Why No Stage 0 Duplication?</a></li></ul></li><li><a href="#extensibility" class="table-of-contents__link toc-highlight">Extensibility</a></li><li><a href="#portfolio-value" class="table-of-contents__link toc-highlight">Portfolio Value</a></li><li><a href="#whats-next" class="table-of-contents__link toc-highlight">What&#39;s Next</a></li><li><a href="#learn-more" class="table-of-contents__link toc-highlight">Learn More</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Ridgeline is a fictional product. This site is a work example of an AI-automated documentation project.</div></div></div></footer></div>
+</body>
+</html>

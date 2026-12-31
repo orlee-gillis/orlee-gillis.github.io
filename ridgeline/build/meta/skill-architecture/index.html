@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-meta/skill-architecture" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Skill architecture | Ridgeline Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://orlee-gillis.github.io/ridgeline-docs/meta/skill-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Skill architecture | Ridgeline Documentation"><meta data-rh="true" name="description" content="How I structure AI skills for documentation work, and why each decision is the way"><meta data-rh="true" property="og:description" content="How I structure AI skills for documentation work, and why each decision is the way"><link data-rh="true" rel="icon" href="/ridgeline-docs/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://orlee-gillis.github.io/ridgeline-docs/meta/skill-architecture/"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/meta/skill-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://orlee-gillis.github.io/ridgeline-docs/meta/skill-architecture/" hreflang="x-default"><link rel="stylesheet" href="/ridgeline-docs/assets/css/styles.7c5ff56e.css">
+<script src="/ridgeline-docs/assets/js/runtime~main.10194e3e.js" defer="defer"></script>
+<script src="/ridgeline-docs/assets/js/main.c9c69b58.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/ridgeline-docs/"><b class="navbar__title text--truncate">Ridgeline Docs</b></a><a class="navbar__item navbar__link" href="/ridgeline-docs/">Documentation</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><main class="docMainContainer_TBSr docMainContainerEnhanced_lQrH"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Skill architecture</h1></header>
+<p>How I structure AI skills for documentation work, and why each decision is the way
+it is.</p>
+<p><strong>Scope of this document.</strong> These patterns were developed across fifteen skills, most
+of them for a proprietary product whose subject matter is not reproduced here. What
+transfers is the architecture, not the content. Every example below points at a skill
+in this repo, because a pattern I can only describe is a pattern you have no reason to
+believe.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-separate-subject-matter-accuracy-from-structure-and-style">1. Separate subject-matter accuracy from structure and style<a href="#1-separate-subject-matter-accuracy-from-structure-and-style" class="hash-link" aria-label="Direct link to 1. Separate subject-matter accuracy from structure and style" title="Direct link to 1. Separate subject-matter accuracy from structure and style" translate="no">​</a></h2>
+<p><strong>Problem.</strong> A single skill that knows both the product and the page format will
+silently trade one against the other. Asked for a report page, it produces plausible
+structure containing invented facts, and there is no seam at which to check either.</p>
+<p><strong>Mechanism.</strong> Two skills, with ownership stated in the skill file rather than implied.
+<code>ridgeline-doc-writer</code> opens by declaring that it owns structure and style and does not
+own subject-matter accuracy. <code>unused-access-expert</code> carries the facts and owns nothing
+about page shape. Neither can complete a page alone.</p>
+<p>The handoff is not a suggestion. The writer skill carries a lookup table mapping
+specific questions to specific sections of the expert skill — &quot;does remediation ever
+narrow scope?&quot; resolves to a numbered section, not to a general instruction to check.
+A pointer with an address gets followed; &quot;consult the expert skill&quot; does not.</p>
+<p><strong>Where it lives.</strong> <code>ridgeline-doc-writer/SKILL.md</code> (ownership statement and the
+question-to-source table), <code>unused-access-expert/</code>.</p>
+<p><strong>Cost.</strong> Two files to maintain, and a fact that changes may need editing in one place
+and re-checking in another. Worth it only when the subject matter is deep enough that
+guessing is a real risk.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-auditing-and-drafting-are-different-skills">2. Auditing and drafting are different skills<a href="#2-auditing-and-drafting-are-different-skills" class="hash-link" aria-label="Direct link to 2. Auditing and drafting are different skills" title="Direct link to 2. Auditing and drafting are different skills" translate="no">​</a></h2>
+<p><strong>Problem.</strong> A skill that drafted a page and is then asked to audit it will rationalize
+what it produced. The judgment and the draft become impossible to review separately.</p>
+<p><strong>Mechanism.</strong> <code>ridgeline-doc-auditor</code> audits a finished page and does not write one.
+It returns a ranked list of problems with a source line for each, plus a judgment on
+whether the page serves its reader&#x27;s task. Approved problems route to the writer skill
+as a separate step, which means a human decides which findings are real before any text
+changes.</p>
+<p><strong>Where it lives.</strong> <code>ridgeline-doc-auditor/SKILL.md</code>.</p>
+<p><strong>Cost.</strong> Two invocations where one felt sufficient, and a manual gate between them.
+The gate is the point.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-declare-what-the-skill-does-not-check">3. Declare what the skill does not check<a href="#3-declare-what-the-skill-does-not-check" class="hash-link" aria-label="Direct link to 3. Declare what the skill does not check" title="Direct link to 3. Declare what the skill does not check" translate="no">​</a></h2>
+<p><strong>Problem.</strong> Review tooling that overlaps produces duplicate findings, and reviewers
+learn to skim all of it. A skill that reports missing frontmatter alongside a genre
+misdiagnosis has flattened a trivial problem and a serious one into one list.</p>
+<p><strong>Mechanism.</strong> The auditor carries an explicit table of what it does not check and what
+enforces each item instead — banned terms, Latin abbreviations, curly quotes, and
+similar all belong to the linter, which blocks on pull request. The skill closes the
+category deliberately: if a problem does not fit one of its named types, it is not a
+problem this skill reports.</p>
+<p>This makes the division of labor between linter, AI review, and human judgment a
+written decision rather than an accident of what each tool happened to catch.</p>
+<p><strong>Where it lives.</strong> <code>ridgeline-doc-auditor/SKILL.md</code>, &quot;What this skill does not check&quot;.</p>
+<p><strong>Cost.</strong> The table goes stale when the linter&#x27;s rules change. It needs an owner.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-route-to-a-genre-before-writing-anything">4. Route to a genre before writing anything<a href="#4-route-to-a-genre-before-writing-anything" class="hash-link" aria-label="Direct link to 4. Route to a genre before writing anything" title="Direct link to 4. Route to a genre before writing anything" translate="no">​</a></h2>
+<p><strong>Problem.</strong> One flexible template produces pages that are all slightly wrong. A
+navigation hub, a parent-report, a troubleshooting page, and a glossary entry have
+different section orders because they answer different questions, and averaging them
+serves none.</p>
+<p><strong>Mechanism.</strong> The writer skill classifies the request into a named genre first, then
+loads that genre&#x27;s canonical section order from a template file. Genres it does not own
+route to a more specialized skill. Two guardrails matter: do not invent a structure
+silently, and do not hand off to a skill that does not exist. The second exists because
+a confident handoff to a nonexistent skill produces a convincing dead end.</p>
+<p><strong>Where it lives.</strong> <code>ridgeline-doc-writer/SKILL.md</code> (routing), <code>assets/templates/</code>.</p>
+<p><strong>Cost.</strong> Adding a genre means adding a template and a routing entry. Genres
+proliferate if nobody says no.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-state-source-precedence-explicitly">5. State source precedence explicitly<a href="#5-state-source-precedence-explicitly" class="hash-link" aria-label="Direct link to 5. State source precedence explicitly" title="Direct link to 5. State source precedence explicitly" translate="no">​</a></h2>
+<p><strong>Problem.</strong> Sources conflict routinely — a template says one thing, the style guide
+another, the observed product behavior a third. Without a stated order, the resolution
+is whichever source was read most recently.</p>
+<p><strong>Mechanism.</strong> An ordered chain, written in the skill: verified behavior wins, then the
+expert skill&#x27;s knowledge base, then bundled reference material, then the style guide.
+Where a bundled reference is known to lag a live source, the skill says which one wins
+rather than leaving it to inference.</p>
+<p><strong>Where it lives.</strong> <code>ridgeline-doc-writer/SKILL.md</code>, precedence statement.</p>
+<p><strong>Cost.</strong> None worth naming. This is the cheapest pattern here and the one most often
+skipped.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-allowlist-sources-do-not-just-name-them">6. Allowlist sources, do not just name them<a href="#6-allowlist-sources-do-not-just-name-them" class="hash-link" aria-label="Direct link to 6. Allowlist sources, do not just name them" title="Direct link to 6. Allowlist sources, do not just name them" translate="no">​</a></h2>
+<p><strong>Problem.</strong> A skill told to ground its work in a knowledge base will accept adjacent
+material that a search happens to return — draft pages, staging content, a superseded
+copy. Adjacent material is the most dangerous kind, because it is plausible.</p>
+<p><strong>Mechanism.</strong> Name the permitted source and exclude the near neighbours by name, with
+an instruction not to use them even when a search returns one. The exclusion has to be
+explicit; &quot;use the official documentation&quot; does not rule out a draft titled identically.</p>
+<p><strong>Where it lives.</strong> Applied throughout the skill set; the mechanism travels without the
+source names.</p>
+<p><strong>Cost.</strong> The allowlist needs updating when sources move, and a stale allowlist blocks
+legitimate material.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-treat-a-bundled-knowledge-base-as-a-dated-snapshot">7. Treat a bundled knowledge base as a dated snapshot<a href="#7-treat-a-bundled-knowledge-base-as-a-dated-snapshot" class="hash-link" aria-label="Direct link to 7. Treat a bundled knowledge base as a dated snapshot" title="Direct link to 7. Treat a bundled knowledge base as a dated snapshot" translate="no">​</a></h2>
+<p><strong>Problem.</strong> A knowledge base bundled into a skill file is frozen at the moment it was
+written, while the product it describes moves. A snapshot that does not announce itself
+as one gets treated as current indefinitely.</p>
+<p><strong>Mechanism.</strong> State that the knowledge base is a snapshot, and give it a verification
+path — what to do when a task needs current state rather than encoded knowledge. Stamp
+it with a date.</p>
+<p><strong>Honest note.</strong> I got the first half of this right and the second half wrong. My expert
+skills declared themselves snapshots and named a verification route, but did not carry
+dates. That was survivable while live verification was available and became a real
+defect the moment it was not. Snapshots need dates, not just disclaimers.</p>
+<p><strong>Cost.</strong> Refresh discipline. A snapshot nobody refreshes is worse than no snapshot,
+because it is trusted.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-flag-unverified-claims-in-the-output-not-in-the-process">8. Flag unverified claims in the output, not in the process<a href="#8-flag-unverified-claims-in-the-output-not-in-the-process" class="hash-link" aria-label="Direct link to 8. Flag unverified claims in the output, not in the process" title="Direct link to 8. Flag unverified claims in the output, not in the process" translate="no">​</a></h2>
+<p><strong>Problem.</strong> A draft containing one confident invention among forty correct statements
+is more dangerous than a draft that is visibly incomplete, because nothing marks where
+to look.</p>
+<p><strong>Mechanism.</strong> An inline flag — <code>[VERIFY: ...]</code> — on any claim the skill could not
+ground. The flag ships in the draft, so the reviewer sees it at the point of use rather
+than in a summary they may not read. A draft with no flags is a claim in itself: every
+statement was grounded.</p>
+<p>This is the same finding as the editorial pass logged in this repo&#x27;s decision records,
+where an unflagged confident invention was categorised as its own class of defect
+alongside factual error and structural failure.</p>
+<p><strong>Cost.</strong> Only works if flags are honest. A skill that under-flags is worse than one
+that does not flag at all.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="9-progressive-disclosure-skillmd-plus-references">9. Progressive disclosure: SKILL.md plus references<a href="#9-progressive-disclosure-skillmd-plus-references" class="hash-link" aria-label="Direct link to 9. Progressive disclosure: SKILL.md plus references" title="Direct link to 9. Progressive disclosure: SKILL.md plus references" translate="no">​</a></h2>
+<p><strong>Problem.</strong> Everything a skill knows cannot be in front of the model at once, and the
+material a skill needs varies by task.</p>
+<p><strong>Mechanism.</strong> A short <code>SKILL.md</code> carrying the decision logic — routing, ownership,
+precedence, what not to do — plus reference files loaded when the routed task needs
+them: a style guide, a terminology reference, a findability checklist, one template per
+genre. The description field is what determines whether the skill fires at all, so it
+names concrete trigger phrasings rather than describing the skill&#x27;s purpose abstractly.</p>
+<p><strong>Where it lives.</strong> The file layout of every skill in this repo.</p>
+<p><strong>Cost.</strong> Under-triggering is the common failure — a skill that never fires is
+indistinguishable from one that does not exist. Trigger descriptions need testing
+against the requests they should catch, and I have not built a systematic way to do
+that.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="10-fictionalization-as-a-portability-method">10. Fictionalization as a portability method<a href="#10-fictionalization-as-a-portability-method" class="hash-link" aria-label="Direct link to 10. Fictionalization as a portability method" title="Direct link to 10. Fictionalization as a portability method" translate="no">​</a></h2>
+<p><strong>Problem.</strong> Skills built against proprietary subject matter cannot be shown to anyone.
+Rebuilding them from scratch for a portfolio discards the architecture along with the
+content.</p>
+<p><strong>Mechanism.</strong> Keep the architecture, replace the subject matter. <code>unused-access-expert</code>
+and <code>ridgeline-doc-writer</code> are structurally the same pair as their work equivalents —
+same ownership split, same handoff table, same precedence chain — describing a fictional
+product instead of a real one. The mapping is recorded, so the fiction stays internally
+consistent across pages.</p>
+<p>This is the pattern that made this document possible: when the proprietary source became
+unavailable, nothing about the method was lost, because the method had already been
+reproduced in a form I own.</p>
+<p><strong>Cost.</strong> The fictional product needs enough depth to exercise the architecture. A thin
+fiction produces skills that look like templates.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-still-missing">What is still missing<a href="#what-is-still-missing" class="hash-link" aria-label="Direct link to What is still missing" title="Direct link to What is still missing" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>No trigger-reliability testing.</strong> Skill descriptions are written carefully and
+never measured. Under-triggering is the known failure mode and I have no evidence
+about my own rate.</li>
+<li class=""><strong>No staleness mechanism.</strong> Pattern 7 prescribes dated snapshots; nothing enforces a
+refresh, and nothing detects that a snapshot has drifted.</li>
+<li class=""><strong>Genre coverage was demand-driven.</strong> Genres exist because a task needed one, not
+because the set was designed. There is probably a missing genre and a redundant pair.</li>
+<li class=""><strong>The linter boundary in pattern 3 has no owner.</strong> When linter rules change, the
+auditor&#x27;s exclusion table silently becomes wrong.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/orlee-gillis/ridgeline-docs/edit/main/docs/meta/skill-architecture.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#1-separate-subject-matter-accuracy-from-structure-and-style" class="table-of-contents__link toc-highlight">1. Separate subject-matter accuracy from structure and style</a></li><li><a href="#2-auditing-and-drafting-are-different-skills" class="table-of-contents__link toc-highlight">2. Auditing and drafting are different skills</a></li><li><a href="#3-declare-what-the-skill-does-not-check" class="table-of-contents__link toc-highlight">3. Declare what the skill does not check</a></li><li><a href="#4-route-to-a-genre-before-writing-anything" class="table-of-contents__link toc-highlight">4. Route to a genre before writing anything</a></li><li><a href="#5-state-source-precedence-explicitly" class="table-of-contents__link toc-highlight">5. State source precedence explicitly</a></li><li><a href="#6-allowlist-sources-do-not-just-name-them" class="table-of-contents__link toc-highlight">6. Allowlist sources, do not just name them</a></li><li><a href="#7-treat-a-bundled-knowledge-base-as-a-dated-snapshot" class="table-of-contents__link toc-highlight">7. Treat a bundled knowledge base as a dated snapshot</a></li><li><a href="#8-flag-unverified-claims-in-the-output-not-in-the-process" class="table-of-contents__link toc-highlight">8. Flag unverified claims in the output, not in the process</a></li><li><a href="#9-progressive-disclosure-skillmd-plus-references" class="table-of-contents__link toc-highlight">9. Progressive disclosure: SKILL.md plus references</a></li><li><a href="#10-fictionalization-as-a-portability-method" class="table-of-contents__link toc-highlight">10. Fictionalization as a portability method</a></li><li><a href="#what-is-still-missing" class="table-of-contents__link toc-highlight">What is still missing</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Ridgeline is a fictional product. This site is a work example of an AI-automated documentation project.</div></div></div></footer></div>
+</body>
+</html>
