@@ -12,22 +12,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0F2A27;
-  --paper:#EEF3F1;
-  --teal:#0B5D52;
-  --body:#2B4743;
-  --muted:#4A6460;
-  --line:#CBD9D5;
-  --orange:#E8590C;
-  --orange-dark:#C2410C;
-  --pale:#C9DAD6;
-  --outline:#5E8680;
+  --ink:#2D2420;
+  --paper:#FAF7F3;
+  --teal:#9B5D3D;
+  --body:#4A3F37;
+  --muted:#6B5F56;
+  --line:#E5D9CE;
+  --orange:#D97706;
+  --orange-dark:#B8600F;
+  --pale:#D4C4B8;
+  --outline:#8B6F64;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6}
 a{color:var(--teal);text-underline-offset:3px}
-a:hover{color:#08423A}
+a:hover{color:#7A4A2E}
 a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
 .wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
@@ -53,7 +53,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
 .hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper)}
 .hero-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;opacity:.9}
 .hero-inner{position:relative;padding-top:96px;padding-bottom:180px}
-.hero .eyebrow{color:#F59E6C}
+.hero .eyebrow{color:#E5B896}
 .hero h1{margin-top:16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-.02em;max-width:820px}
 .hero .lede{margin-top:28px;font-size:20px;max-width:680px;color:var(--pale)}
 .hero-actions{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px}
@@ -73,7 +73,7 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
 .project-copy p{margin-top:16px;font-size:18px;color:var(--body)}
 .project-copy h2+p{margin-top:20px}
 .project-links{flex:1 1 280px;display:flex;flex-direction:column;gap:14px;align-self:center}
-.card{display:block;border:1px solid var(--line);border-radius:8px;padding:20px 22px;text-decoration:none;color:var(--ink);background:#F6FAF9}
+.card{display:block;border:1px solid var(--line);border-radius:8px;padding:20px 22px;text-decoration:none;color:var(--ink);background:#F9F4F0}
 .card:hover{border-color:var(--ink);color:var(--ink)}
 .card-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px}
 .card-text{font-size:15px;color:var(--muted);margin-top:4px}
@@ -94,9 +94,9 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
 .footer-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:30px;line-height:1.2}
 .footer-copy p{margin-top:10px;color:var(--pale);font-size:17px}
 .footer-actions{display:flex;flex-wrap:wrap;gap:16px}
-.footer-legal{border-top:1px solid #24504A}
+.footer-legal{border-top:1px solid #4A3A32}
 .legal-link{color:var(--paper)}
-.footer-legal .wrap{padding-top:20px;padding-bottom:20px;font-size:14px;color:#9DB8B3}
+.footer-legal .wrap{padding-top:20px;padding-bottom:20px;font-size:14px;color:#A89080}
 
 /* Phone */
 @media (max-width:640px){
@@ -136,11 +136,11 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
   </svg>
   <div class="wrap hero-inner">
     <div class="eyebrow">AI Operations &middot; Solution Architecture</div>
-    <h1>AI workflows that automate repetitive work and keep humans in control of every important decision.</h1>
-    <p class="lede">I design and build end-to-end AI workflows for different departments—customer success, product operations, security—where the AI does the routine work (gathering data, scoring, drafting) and a person makes the final call. Each workflow is fully documented with working code and measured results.</p>
+    <h1>AI workflows that handle routine work. People make the calls.</h1>
+    <p class="lede">I design workflows where AI gathers data, scores signals, and drafts briefs—then hands the decision off to a person. Built for customer success, product operations, security, and documentation.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://orlee-gillis.github.io/ai-workflows-portfolio/">View the case studies</a>
-      <a class="btn" href="#featured">Featured workflows ↓</a>
+      <a class="btn" href="#featured">My favorite projects</a>
     </div>
   </div>
 </section>
@@ -152,9 +152,9 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
       <h2>From documentation to AI-automated workflows</h2>
     </div>
     <div class="about-body">
-      <p>My background is in cybersecurity software. I'm currently on the support enablement side at XM Cyber, where I own the documentation for the core CTEM platform. Before that I managed documentation at SysAid, and earlier I wrote for Check Point, IT Central Station and Cyberint.</p>
-      <p>I work in AI operations, enablement, solution architecture and project management. The question isn't "is this well written?" but "does this help the business get more done?" I design workflows where AI handles the routine work—gathering data, scoring, drafting—and people make the important decisions.</p>
-      <p>The case studies above show this approach applied to four different domains: customer success (churn-risk scoring), product operations (roadmap prioritization), security compliance (AI governance audit), and documentation (Ridgeline). Each is fully built with working code, measured results, and decision records explaining why things changed.</p>
+      <p>Cybersecurity background: XM Cyber (documentation), SysAid, Check Point, and others. Now focused on AI operations, solution architecture, and building workflows that scale.</p>
+      <p>The question I ask: not "is this well written?" but "does this help the business?" I design workflows where AI handles data gathering, scoring, and drafting—and people make the calls.</p>
+      <p>Four case studies below, each fully built with working code and measured results: customer success, product operations, security compliance, and documentation.</p>
     </div>
   </div>
 </section>
@@ -163,9 +163,8 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
   <div class="project-panel">
     <div class="project-copy">
       <div class="eyebrow">Featured case studies</div>
-      <h2>Three AI workflows. Three departments. All fully built and measured.</h2>
-      <p>Each case study shows the problem, the design, the build, and the measured results. All data is fictional, but the approach is real: gather signals from multiple tools, score the risk or priority, use AI to draft a brief or recommendation, and have a person approve before it goes live.</p>
-      <p>Start with churn-risk (customer success), then explore the quarterly roadmap workflow (product/CTO) and the AI governance workflow (security/compliance). Each has an interactive walkthrough and AI evaluation results.</p>
+      <h2>Four workflows. Four departments. All fully built.</h2>
+      <p>Gather signals from multiple tools. Score with AI. Draft a brief. Have a person approve. That pattern repeats across customer success, product operations, security, and documentation.</p>
     </div>
     <div class="project-links">
       <a class="card" href="https://orlee-gillis.github.io/ai-workflows-portfolio/case-studies/churn-risk/">
@@ -237,8 +236,8 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:36px;l
 <footer class="site-footer">
   <div class="wrap footer-main">
     <div class="footer-copy">
-      <div class="footer-title">Four case studies. Same principles.</div>
-      <p>Gather data, generate insights with AI, have a person review and approve. The case studies show the approach applied to customer success, product operations, security compliance, and documentation.</p>
+      <div class="footer-title">Same pattern. Four domains.</div>
+      <p>Gather. Score. Draft. Approve. Each case study shows the approach working in customer success, product operations, security, and documentation.</p>
     </div>
     <div class="footer-actions">
       <a class="btn btn-primary" href="https://orlee-gillis.github.io/ai-workflows-portfolio/">View all case studies</a>
