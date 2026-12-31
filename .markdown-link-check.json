@@ -14,5 +14,7 @@
   "retryOn429": true,
   "retryCount": 2,
   "fallbackOnHTTPSError": true,
-  "aliveStatusCodes": [200, 206, 301, 302, 303, 307, 308]
+  "aliveStatusCodes": [200, 206, 301, 302, 303, 307, 308],
+  "checkImages": true,
+  "checkLocalImages": true
 }
