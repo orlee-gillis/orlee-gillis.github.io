@@ -22,12 +22,51 @@ jobs:
       - name: Install markdown-link-check
         run: npm install -g markdown-link-check
 
-      - name: Check markdown links in repo
+      - name: Check markdown links and images
         continue-on-error: true
         run: |
           find . -name "*.md" -type f ! -path "./node_modules/*" | while read file; do
-            echo "Checking links in $file"
+            echo "Checking links and images in $file"
             markdown-link-check "$file" -c .markdown-link-check.json || true
+          done
+
+      - name: Check SVG image references
+        continue-on-error: true
+        run: |
+          echo "Checking SVG files for broken image references..."
+          find . -name "*.svg" -type f ! -path "./node_modules/*" | while read svg_file; do
+            echo "Validating $svg_file"
+            # Check for image references in SVG
+            grep -o 'xlink:href="[^"]*"' "$svg_file" 2>/dev/null | cut -d'"' -f2 | while read href; do
+              if [[ $href != http* ]] && [[ $href != data:* ]]; then
+                ref_path="$(dirname "$svg_file")/$href"
+                if [ ! -f "$ref_path" ]; then
+                  echo "WARNING: Broken SVG reference in $svg_file: $href"
+                fi
+              fi
+            done
+          done
+
+      - name: Validate image paths in HTML
+        continue-on-error: true
+        run: |
+          echo "Checking image src attributes..."
+          find . -name "*.html" -o -name "*.md" | while read file; do
+            # Extract all img src values and local image paths
+            grep -o 'src="[^"]*"' "$file" 2>/dev/null | cut -d'"' -f2 | grep -v "^http" | grep -v "^data:" | while read src; do
+              if [[ $src == /* ]]; then
+                # Absolute path - check relative to root
+                img_path=".${src}"
+              else
+                # Relative path
+                img_path="$(dirname "$file")/${src}"
+              fi
+              # Normalize the path
+              img_path=$(echo "$img_path" | sed 's|/./|/|g' | sed 's|//|/|g')
+              if [ ! -f "$img_path" ] && [ ! -f "./${src}" ]; then
+                echo "WARNING: Missing image in $file: $src"
+              fi
+            done
           done
 
   check-deployed-links:
