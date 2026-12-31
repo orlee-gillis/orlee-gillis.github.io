@@ -1,249 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orlee Gillis — AI Solutions Architect</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Orlee — Portfolio Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --text: #1A1D23;
+  --text2: #6B7280;
+  --accent: #0054CC;
+  --border: #DDDEE1;
+  --fill: #F3F4F6;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #292A2E;
-            background: #FFFFFF;
-        }
+* { box-sizing: border-box; }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 2rem;
-            border-bottom: 1px solid #DDDEE1;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
 
-        .nav-brand {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: #0054CC;
-        }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
+/* Navigation */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
+}
 
-        .nav-links a {
-            text-decoration: none;
-            color: #292A2E;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
+.top a { color: var(--text2); }
+.top a:hover { color: var(--text); }
 
-        .nav-links a:hover {
-            color: #0054CC;
-        }
+/* Main content */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
 
-        .hero {
-            padding: 4rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
+section, header { min-width: 0; }
 
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
+h1 {
+  margin: 0 0 20px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
 
-        .hero p {
-            font-size: 1.1rem;
-            color: #505258;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
 
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-        }
+.muted { color: var(--text2); }
 
-        .btn-primary {
-            background: #0054CC;
-            color: white;
-        }
+/* Bio section */
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: var(--fill);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
 
-        .btn-primary:hover {
-            background: #003d99;
-        }
+.bio p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
 
-        .btn-secondary {
-            background: transparent;
-            color: #0054CC;
-            border: 1px solid #0054CC;
-        }
+.bio ul {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
 
-        .btn-secondary:hover {
-            background: #F0F1F2;
-        }
+.bio li {
+  margin: 8px 0;
+}
 
-        .case-studies {
-            padding: 3rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+.bio p:last-child { margin-bottom: 0; }
 
-        .case-studies h2 {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-        }
+/* Roles section */
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
+.roles h2 { margin-top: 0; }
 
-        .card {
-            border: 1px solid #DDDEE1;
-            border-radius: 12px;
-            padding: 1.5rem;
-            background: white;
-            transition: all 0.3s;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-        }
+.role-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
 
-        .card:hover {
-            border-color: #0054CC;
-            box-shadow: 0 4px 12px rgba(0, 84, 204, 0.1);
-            transform: translateY(-2px);
-        }
+.role {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+}
 
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
+.role-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 6px;
+}
 
-        .card-description {
-            font-size: 0.95rem;
-            color: #505258;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
+.role-desc {
+  font-size: 13px;
+  color: var(--text2);
+  margin: 0;
+  line-height: 1.5;
+}
 
-        .card-link {
-            color: #0054CC;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+/* Links section */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-        .card-link::after {
-            content: '→';
-        }
+.links h2 { margin-top: 0; }
 
-        footer {
-            padding: 2rem;
-            text-align: center;
-            border-top: 1px solid #DDDEE1;
-            color: #505258;
-            font-size: 0.9rem;
-        }
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 1.8rem;
-            }
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
 
-            .cards {
-                grid-template-columns: 1fr;
-            }
+.link-item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 
-            nav {
-                padding: 1rem;
-            }
+.link-label {
+  font-weight: 600;
+  font-size: 15px;
+}
 
-            .hero {
-                padding: 2rem 1rem;
-            }
-        }
-    </style>
+.link-arrow {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Note section */
+.note {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--fill);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note p {
+  margin: 0 0 8px;
+}
+
+.note p:last-child { margin-bottom: 0; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px 24px;
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  color: var(--text2);
+  font-size: 14px;
+}
+
+footer h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+footer li { margin: 0; }
+
+footer a { color: var(--text2); }
+footer a:hover { color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .top { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+  main { padding: 40px 20px 56px; gap: 32px; }
+  h1 { font-size: 36px; }
+  .role-list { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="nav-brand">Orlee Gillis</div>
-        <ul class="nav-links">
-            <li><a href="#work">Work</a></li>
-            <li><a href="https://www.linkedin.com/in/orlee-gillis/" target="_blank">LinkedIn</a></li>
-        </ul>
-    </nav>
 
-    <section class="hero">
-        <h1>AI Solutions Architect</h1>
-        <p>Building intelligent workflows for business transformation. From no-code automation to production AI systems.</p>
-        <div class="cta-buttons">
-            <a href="portfolio/" class="btn btn-primary">View Case Studies</a>
-            <a href="https://www.linkedin.com/in/orlee-gillis/" class="btn btn-secondary" target="_blank">Connect</a>
-        </div>
-    </section>
+<div class="top">
+  <div>Orlee Gillis · AI workflows portfolio</div>
+  <a href="/">← Back to case studies</a>
+</div>
 
-    <section class="case-studies" id="work">
-        <h2>Featured Work</h2>
-        <div class="cards">
-            <a href="portfolio/case-studies/churn-risk/" class="card">
-                <div class="card-title">Churn Risk Detection</div>
-                <div class="card-description">AI-powered workflow identifying at-risk customers from engagement signals, scoring them, and routing high-priority cases to the team.</div>
-                <div class="card-link">View case study</div>
-            </a>
+<main>
 
-            <a href="portfolio/case-studies/quarterly-roadmap/" class="card">
-                <div class="card-title">Quarterly Roadmap</div>
-                <div class="card-description">Automated workflow aggregating feature requests, prioritizing by signal, and surfacing candidates for the product roadmap.</div>
-                <div class="card-link">View case study</div>
-            </a>
+<header>
+  <h1>About Orlee</h1>
+</header>
 
-            <a href="portfolio/case-studies/ai-governance/" class="card">
-                <div class="card-title">AI Governance Framework</div>
-                <div class="card-description">Comprehensive governance model for AI systems, covering policy, compliance, and risk management.</div>
-                <div class="card-link">View case study</div>
-            </a>
+<section class="bio">
+  <p>📋 I manage enablement and operational projects—the people, processes, and rollouts that make AI workflows actually work. I'm a technical writer who designs systems, builds training, and runs initiatives that help teams move faster and stay in control. For 7 years I've done this work; now I'm designing AI.</p>
 
-            <a href="ridgeline-docs/pipeline-and-ai-terms/" class="card">
-                <div class="card-title">Docs-as-Code Pipeline</div>
-                <div class="card-description">AI-assisted authoring workflow for technical documentation, using skills, gates, and collaborative editing.</div>
-                <div class="card-link">Learn about the pipeline</div>
-            </a>
-        </div>
-    </section>
+  <p>⚡ This portfolio shows three workflows that speed up critical team work:</p>
+  <ul style="margin: 12px 0 20px; padding-left: 20px; line-height: 1.6;">
+    <li>🛑 <strong>Churn-risk early warning:</strong> Customer Success catches warning signs early with other teams</li>
+    <li>🎯 <strong>Quarterly roadmap prioritization:</strong> Product & R&D prioritize features faster through collaboration</li>
+    <li>🔒 <strong>AI governance review:</strong> Security and teams review AI use in real time</li>
+  </ul>
+  <p>Each workflow is designed to handle more volume, reduce decision time, and let people focus on what moves the needle.</p>
 
-    <footer>
-        <p>&copy; 2026 Orlee Gillis. All work uses fictional data.</p>
-    </footer>
+  <p>🌍 Based in Israel. Looking for roles in AI Operations, enablement, or solutions architecture—work that helps teams ship faster and move their needle with AI.</p>
+</section>
+
+<section class="roles">
+  <h2>Roles I'm targeting</h2>
+  <div class="role-list">
+    <div class="role">
+      <p class="role-name">AI Enablement</p>
+      <p class="role-desc">Building processes, training, and workflows that help teams adopt AI safely.</p>
+    </div>
+    <div class="role">
+      <p class="role-name">AI Operations</p>
+      <p class="role-desc">Designing and measuring AI workflows that solve real business problems.</p>
+    </div>
+    <div class="role">
+      <p class="role-name">Solutions Architecture</p>
+      <p class="role-desc">Planning AI systems that fit into existing tech stacks and business processes.</p>
+    </div>
+    <div class="role">
+      <p class="role-name">Technical Writing</p>
+      <p class="role-desc">Documenting how to use AI systems safely, clearly, and responsibly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="links">
+  <h2>Connect</h2>
+  <div class="link-list">
+    <a href="https://www.linkedin.com/in/orleegillis/" class="link-item">
+      <span class="link-label">LinkedIn</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="mailto:orleeyahalom@gmail.com" class="link-item">
+      <span class="link-label">Email</span>
+      <span class="link-arrow">→</span>
+    </a>
+    <a href="https://github.com/orlee-gillis" class="link-item">
+      <span class="link-label">GitHub</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="note">
+    <p><strong>About this portfolio:</strong> Ridgeline and all customer names and data are fictional. This portfolio is a study project showing how to design and measure AI workflows. The case studies are real work—my thinking, designs, and writing—but the data is invented to show the process, not prove results.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <h3>Case Studies</h3>
+    <ul>
+      <li><a href="/">All case studies</a></li>
+      <li><a href="/case-studies/churn-risk/">Churn-risk early warning</a></li>
+      <li><a href="/case-studies/quarterly-roadmap/">Quarterly roadmap</a></li>
+      <li><a href="/case-studies/ai-governance/">AI governance tool</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Contact</h3>
+    <ul>
+      <li><a href="mailto:orleeyahalom@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/orleegillis/">LinkedIn</a></li>
+      <li><a href="https://github.com/orlee-gillis">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
 </body>
 </html>
